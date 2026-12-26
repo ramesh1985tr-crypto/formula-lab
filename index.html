@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#030715">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Formula Lab V2.4 PRO</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg-deep: #020614;
+  --card-bg: rgba(7, 15, 34, 0.88);
+  --card-bg-2: rgba(10, 22, 48, 0.92);
+  --cyan: #00e5ff;
+  --blue: #2563eb;
+  --blue-glow: #38bdf8;
+  --gold: #facc15;
+  --amber: #ff9f1c;
+  --green: #00e676;
+  --violet: #a855f7;
+  --magenta: #ec4899;
+  --red: #ff4d6d;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border-cyan: rgba(0, 229, 255, 0.36);
+}
+body.light-theme {
+  color-scheme: light;
+  --bg-deep: #eef4ff;
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --card-bg-2: rgba(241, 246, 255, 0.96);
+  --text: #0f172a;
+  --muted: #475569;
+  --border-cyan: rgba(37, 99, 235, 0.32);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 90% 45% at 15% 0%, rgba(0, 180, 255, 0.24), transparent 65%),
+    radial-gradient(ellipse 70% 40% at 95% 28%, rgba(168, 85, 247, 0.16), transparent 60%),
+    radial-gradient(ellipse 85% 40% at 10% 85%, rgba(0, 229, 255, 0.16), transparent 65%),
+    linear-gradient(145deg, #020614 0%, #051029 48%, #020716 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+  padding-bottom: 84px;
+}
+body.light-theme {
+  background-image:
+    radial-gradient(ellipse 90% 45% at 15% 0%, rgba(56, 189, 248, 0.22), transparent 65%),
+    linear-gradient(145deg, #e8f1ff 0%, #f8fbff 55%, #e2ecff 100%);
+}
+
+/* ==================== TOP HEADER ==================== */
+.app-header {
+  position: sticky; top: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px;
+  background: rgba(3, 9, 24, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(0, 229, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 180, 255, 0.14);
+}
+body.light-theme .app-header { background: rgba(255,255,255,0.92); }
+.brand-left { display: flex; align-items: center; gap: 9px; }
+.f2-orb { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.brand-name {
+  font-size: 17px; font-weight: 900; letter-spacing: 0.2px;
+  background: linear-gradient(90deg, #fde047, #f59e0b 55%, #fef08a);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
+}
+.brand-row2 { display: flex; align-items: center; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
+.pro-pill {
+  font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 99px;
+  background: linear-gradient(90deg, #f59e0b, #facc15); color: #020617;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+}
+.engine-sub { font-size: 9.5px; color: #cbd5e1; display: flex; align-items: center; gap: 4px; font-weight: 700; }
+body.light-theme .engine-sub { color: #334155; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block; }
+
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.hdr-ico-btn {
+  background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--cyan); width: 28px; height: 28px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer;
+}
+.date-pill-wrap {
+  display: flex; align-items: center; gap: 3px;
+  background: linear-gradient(90deg, rgba(4, 42, 26, 0.92), rgba(7, 30, 50, 0.92));
+  border: 1.5px solid var(--green); border-radius: 10px; padding: 2px 6px;
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.25);
+}
+.date-step-btn { background: transparent; border: none; color: var(--cyan); font-size: 11px; font-weight: 900; padding: 2px 4px; cursor: pointer; }
+.date-pill-txt { font-size: 11px; font-weight: 900; color: #86efac; cursor: pointer; white-space: nowrap; }
+
+/* ==================== LAYOUT ==================== */
+.container { max-width: 500px; margin: 0 auto; padding: 11px 11px 22px; }
+.tab-page { display: none; animation: fadeUp 0.2s ease; }
+.tab-page.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 11px; padding: 8px 11px; border-radius: 13px;
+  background: linear-gradient(90deg, rgba(14, 30, 68, 0.92), rgba(7, 17, 40, 0.9));
+  border: 1.5px solid rgba(0, 229, 255, 0.35); box-shadow: 0 0 16px rgba(0, 229, 255, 0.14);
+}
+.page-banner-title { font-size: 14.5px; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 7px; }
+.home-chip-btn {
+  background: rgba(0, 229, 255, 0.14); border: 1px solid var(--cyan);
+  color: var(--cyan); border-radius: 9px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+
+/* ==================== NEON GLASS CARDS ==================== */
+.ncard {
+  background: var(--card-bg); border: 1.5px solid var(--border-cyan);
+  border-radius: 16px; padding: 12px; margin-bottom: 11px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.ncard-gold { border-color: rgba(250, 204, 21, 0.65); box-shadow: 0 0 20px rgba(245, 158, 11, 0.18); }
+.ncard-green { border-color: rgba(0, 230, 118, 0.65); box-shadow: 0 0 20px rgba(0, 230, 118, 0.16); }
+.ncard-violet { border-color: rgba(168, 85, 247, 0.68); box-shadow: 0 0 20px rgba(168, 85, 247, 0.18); }
+.ncard-red { border-color: rgba(255, 77, 109, 0.72); background: linear-gradient(180deg, rgba(45, 9, 22, 0.92), rgba(10, 14, 30, 0.94)); }
+.sec-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 900; margin-bottom: 9px; letter-spacing: 0.3px; }
+
+/* ==================== TAB 1: CALC ==================== */
+.slot-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 5px; }
+.slot-btn {
+  padding: 9px 4px; border-radius: 13px; cursor: pointer;
+  background: rgba(6, 15, 36, 0.72); border: 1.5px solid rgba(148, 163, 184, 0.22);
+  color: #64748b; font-size: 13px; font-weight: 900;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: all 0.2s; opacity: 0.68;
+}
+body.light-theme .slot-btn { background: #f1f5f9; color: #64748b; }
+.slot-sub { font-size: 9px; font-weight: 800; }
+.slot-btn.done {
+  border-color: rgba(0, 230, 118, 0.42);
+  background: linear-gradient(180deg, rgba(5, 40, 26, 0.75), rgba(4, 22, 18, 0.85));
+  color: #86efac; opacity: 0.82;
+}
+.slot-btn.active {
+  opacity: 1;
+  background: linear-gradient(180deg, #00d4ff 0%, #0284c7 45%, #1d4ed8 100%);
+  border-color: #7dd3fc; color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6), inset 0 1px 1px rgba(255,255,255,0.45);
+  transform: translateY(-1px);
+}
+.slot-btn.override {
+  opacity: 1;
+  background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
+  border-color: #fef08a; color: #05070b;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+}
+.slot-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 10px; padding: 0 2px; gap: 6px; }
+.btn-mini-cyan {
+  background: rgba(0, 229, 255, 0.15); border: 1px solid var(--cyan);
+  color: var(--cyan); font-size: 10px; font-weight: 800; padding: 2px 8px;
+  border-radius: 99px; cursor: pointer; display: none; flex-shrink: 0;
+}
+
+/* Glowing Gold & Blue MC Cards with Strict Digit Counter Badge */
+.mc-cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+.mc-card { border-radius: 15px; padding: 9px 11px; position: relative; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.mc-card-gold {
+  background: linear-gradient(145deg, rgba(161, 98, 7, 0.72), rgba(69, 26, 3, 0.92) 55%, rgba(28, 16, 4, 0.96));
+  border: 2px solid #facc15; box-shadow: 0 0 20px rgba(250, 204, 21, 0.32), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+}
+.mc-card-blue {
+  background: linear-gradient(145deg, rgba(2, 132, 199, 0.72), rgba(23, 37, 84, 0.92) 55%, rgba(6, 17, 42, 0.96));
+  border: 2px solid #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(186, 230, 253, 0.45);
+}
+.mc-card.mc-err { border-color: var(--red) !important; box-shadow: 0 0 22px rgba(255, 77, 109, 0.6) !important; }
+.mc-card.mc-ok { border-color: var(--green) !important; }
+.mc-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+.mc-lbl-gold { font-size: 12px; font-weight: 900; color: #fef08a; }
+.mc-lbl-blue { font-size: 12px; font-weight: 900; color: #7dd3fc; }
+.mc-len-badge {
+  font-size: 10px; font-weight: 900; padding: 1px 7px; border-radius: 99px;
+  background: rgba(0, 0, 0, 0.45); color: #fde047; border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.mc-len-badge.ok { background: rgba(0, 230, 118, 0.25); color: #69f0ae; border-color: var(--green); }
+.mc-len-badge.err { background: rgba(255, 77, 109, 0.28); color: #fda4af; border-color: var(--red); }
+.mc-inp {
+  width: 100%; background: transparent; border: none; outline: none;
+  color: #ffffff; font-size: 24px; font-weight: 900; letter-spacing: 1.8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.mc-inp::placeholder { color: rgba(255, 255, 255, 0.32); font-size: 15px; letter-spacing: 0.5px; }
+
+/* F2 Bot Neon Green Mascot Box */
+.bot-banner {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(90deg, rgba(3, 34, 24, 0.92), rgba(4, 20, 42, 0.92));
+  border: 1.8px solid #00e676; border-radius: 14px; padding: 8px 10px; margin-bottom: 10px;
+  box-shadow: 0 0 18px rgba(0, 230, 118, 0.24);
+}
+.bot-mascot { width: 48px; height: 48px; flex-shrink: 0; }
+.bot-copy { font-size: 11.5px; line-height: 1.45; color: #e2e8f0; }
+.bot-copy b { color: #69f0ae; }
+
+/* 5 Neon Icon Toggle Switches */
+.sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 11px; }
+.sw-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 8px 10px; border-radius: 99px; cursor: pointer;
+  background: rgba(5, 14, 34, 0.92); border: 1.5px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.14); transition: all 0.2s;
+}
+body.light-theme .sw-item { background: #ffffff; }
+.sw-item.full { grid-column: span 2; padding: 8px 14px; }
+.sw-item.on { border-color: rgba(0, 230, 118, 0.7); box-shadow: 0 0 14px rgba(0, 230, 118, 0.2); }
+.sw-left { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: var(--text); }
+.sw-track { width: 40px; height: 21px; border-radius: 99px; flex-shrink: 0; background: #334155; position: relative; transition: 0.2s; }
+.sw-knob { width: 17px; height: 17px; border-radius: 50%; background: #e2e8f0; position: absolute; top: 2px; left: 2px; transition: 0.2s; }
+.sw-item.on .sw-track { background: linear-gradient(90deg, #16a34a, #00e676); box-shadow: 0 0 12px rgba(0, 230, 118, 0.55); }
+.sw-item.on .sw-knob { left: 21px; background: #ffffff; }
+
+/* Neon Buttons */
+.btn { border: none; border-radius: 99px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: transform 0.12s; }
+.btn:active { transform: scale(0.97); }
+.btn-hero-run {
+  width: 100%; padding: 13px 16px; font-size: 14.5px; color: #ffffff;
+  background: linear-gradient(90deg, #00c6ff 0%, #2563eb 48%, #a855f7 82%, #ec4899 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.75);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45), 0 0 24px rgba(168, 85, 247, 0.35);
+  margin-bottom: 9px; text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
+.btn-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
+.btn-gloss-blue { padding: 10px; font-size: 12.5px; color: #fff; border-radius: 13px; background: linear-gradient(180deg, #1e40af, #0f172a); border: 1.5px solid #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.28); }
+.btn-gloss-green { padding: 11px 12px; font-size: 12.5px; color: #fff; border-radius: 13px; background: linear-gradient(180deg, #16a34a, #064e3b); border: 1.5px solid #00e676; box-shadow: 0 0 16px rgba(0, 230, 118, 0.32); }
+.btn-gloss-purple { padding: 11px 12px; font-size: 12.5px; color: #fff; border-radius: 13px; background: linear-gradient(180deg, #9333ea, #3b0764); border: 1.5px solid #e879f9; box-shadow: 0 0 16px rgba(192, 38, 211, 0.32); }
+.btn-gloss-gold { width: 100%; padding: 11px 14px; font-size: 12.5px; color: #05070b; border-radius: 12px; background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b); box-shadow: 0 0 18px rgba(250, 204, 21, 0.38); }
+
+/* 10-Day Board Pending Neon Gold Card */
+.pend-gold-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, rgba(28, 16, 4, 0.94), rgba(8, 13, 28, 0.96));
+  border: 2px solid #f59e0b; border-radius: 16px; padding: 12px;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.25); margin-top: 10px;
+}
+.pend-row { display: flex; align-items: center; gap: 7px; margin-top: 7px; position: relative; z-index: 2; }
+.pend-lbl { width: 24px; font-size: 13px; font-weight: 900; color: #fde047; flex-shrink: 0; }
+.pend-pills { display: flex; flex-wrap: wrap; gap: 6px; max-width: 78%; }
+.p-chip {
+  min-width: 30px; height: 26px; padding: 0 7px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13.5px; font-weight: 900; color: #ffffff;
+  background: rgba(15, 23, 42, 0.9); border: 1.8px solid #f59e0b;
+}
+.p-chip.c-pink { border-color: #ec4899; background: rgba(80, 7, 36, 0.85); color: #fbcfe8; }
+.p-chip.c-cyan { border-color: #00e5ff; background: rgba(8, 47, 73, 0.85); color: #bae6fd; }
+.p-chip.c-red { border-color: #ff4d6d; background: rgba(127, 29, 29, 0.88); color: #fecdd3; box-shadow: 0 0 10px rgba(255,77,109,0.5); }
+.pend-trophy { position: absolute; right: 8px; bottom: 8px; width: 62px; height: 62px; opacity: 0.9; pointer-events: none; }
+
+/* ACTIVE 10-DAY DATA VIEWER CARD (Below Board Pending) */
+.win10-card {
+  margin-top: 10px;
+  background: linear-gradient(145deg, rgba(6, 20, 46, 0.94), rgba(4, 10, 24, 0.96));
+  border: 1.8px solid rgba(0, 229, 255, 0.55); border-radius: 16px; padding: 12px;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.16);
+}
+.win10-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.win10-cell {
+  background: rgba(4, 10, 24, 0.9); border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px; padding: 6px 2px; text-align: center;
+}
+.win10-cell.d1 { border-color: var(--amber); background: rgba(69, 26, 3, 0.55); }
+.win10-cell.latest { border-color: var(--green); background: rgba(5, 46, 22, 0.6); }
+.win10-dt { font-size: 9px; font-weight: 800; color: var(--muted); }
+.win10-val { font-size: 15px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-top: 1px; }
+.win10-tag { font-size: 8px; font-weight: 900; margin-top: 1px; }
+
+/* ==================== BLUE-WHITE FINAL OUTPUT SHEET ==================== */
+.poster-wrap {
+  background: #ffffff; border-radius: 18px; overflow: hidden;
+  border: 3px solid #2563eb; margin: 12px 0 8px;
+  box-shadow: 0 0 28px rgba(37, 99, 235, 0.45); color: #0f172a;
+}
+.poster-top { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; padding: 10px; text-align: center; }
+.poster-meta { font-size: 14px; font-weight: 900; letter-spacing: 0.6px; }
+.poster-strong {
+  margin-top: 5px; display: inline-block; background: rgba(255,255,255,0.16);
+  padding: 4px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 900; color: #fef08a;
+}
+.poster-body { padding: 12px 10px 14px; }
+.poster-pill { display: table; margin: 0 auto 9px; background: linear-gradient(180deg, #2563eb, #1e40af); color: #fff; font-weight: 900; font-size: 14px; padding: 5px 22px; border-radius: 99px; }
+.poster-box-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 2.5px solid #1d4ed8; border-radius: 12px; overflow: hidden; margin-bottom: 11px; }
+.poster-box-cell { text-align: center; padding: 13px 4px; font-size: 28px; font-weight: 900; color: #020617; letter-spacing: 2px; border-right: 2px solid #1d4ed8; border-bottom: 2px solid #1d4ed8; }
+.poster-box-cell:nth-child(3n) { border-right: none; }
+.poster-box-cell:nth-child(n+4) { border-bottom: none; }
+.poster-ds-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 9px; margin-bottom: 11px; }
+.poster-subbox { border: 2.5px solid #1d4ed8; border-radius: 12px; overflow: hidden; text-align: center; }
+.poster-subhead { background: linear-gradient(180deg, #2563eb, #1e40af); color: #fff; font-size: 13px; font-weight: 900; font-style: italic; padding: 4px; }
+.poster-subval { padding: 9px 4px; font-size: 20px; font-weight: 900; color: #020617; }
+.poster-bar { background: linear-gradient(90deg, #1e40af, #2563eb, #1e40af); color: #fff; text-align: center; font-weight: 900; font-style: italic; font-size: 13px; letter-spacing: 4px; padding: 4px; border-radius: 99px; margin-bottom: 6px; }
+.poster-direct-grid { display: grid; grid-template-columns: repeat(10, 1fr); border: 2.5px solid #1d4ed8; border-radius: 10px; overflow: hidden; }
+.poster-direct-cell { text-align: center; padding: 7px 1px; font-size: 13.5px; font-weight: 900; color: #020617; border-right: 1px solid #bfdbfe; border-bottom: 1.5px solid #1d4ed8; }
+.poster-direct-cell:nth-child(10n) { border-right: none; }
+.poster-direct-cell:nth-child(n+11) { border-bottom: none; }
+.poster-direct-cell.top6 { background: #eff6ff; color: #1e3a8a; }
+.poster-tools { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mini-link-btn { background: rgba(8, 20, 46, 0.92); border: 1.2px solid rgba(0, 229, 255, 0.45); color: var(--cyan); font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 10px; cursor: pointer; }
+
+/* ==================== TAB 2: RECORDS / RESULT ==================== */
+.search-bar-wrap { display: flex; gap: 8px; margin-bottom: 8px; }
+.search-input-box { flex: 1; display: flex; align-items: center; gap: 7px; background: rgba(5, 13, 30, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 99px; padding: 7px 13px; }
+body.light-theme .search-input-box { background: #ffffff; }
+.search-input-box input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 12.5px; font-weight: 700; }
+.filter-sq-btn { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #0284c7, #1e3a8a); border: 1.5px solid #38bdf8; color: #fff; font-size: 15px; cursor: pointer; }
+.res-digits-wrap { display: flex; justify-content: center; gap: 10px; margin: 9px 0 11px; }
+.res-digit-inp { width: 58px; height: 60px; border-radius: 13px; background: #040b1c; border: 2px solid var(--cyan); color: #fff; font-size: 28px; font-weight: 900; text-align: center; outline: none; box-shadow: 0 0 12px rgba(0, 229, 255, 0.22); }
+.res-digit-inp:focus { border-color: var(--green); box-shadow: 0 0 18px rgba(0, 230, 118, 0.45); }
+.res-date-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 8px; }
+.dark-input, .dark-select { width: 100%; padding: 9px 10px; border-radius: 11px; background: #040b1c; border: 1.5px solid rgba(56, 189, 248, 0.35); color: #fff; font-size: 12.5px; font-weight: 800; outline: none; }
+body.light-theme .dark-input, body.light-theme .dark-select { background: #f8fafc; color: #0f172a; }
+
+.acc-day-card { background: var(--card-bg); border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 14px; margin-bottom: 9px; overflow: hidden; }
+.acc-day-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; cursor: pointer; background: linear-gradient(90deg, rgba(13, 28, 60, 0.88), rgba(6, 14, 34, 0.9)); }
+body.light-theme .acc-day-head { background: #eff6ff; }
+.acc-day-title { font-size: 13px; font-weight: 900; color: var(--text); display: flex; align-items: center; gap: 7px; }
+.acc-day-right { font-size: 11.5px; font-weight: 800; color: var(--cyan); display: flex; align-items: center; gap: 6px; }
+.acc-day-body { padding: 8px 10px 10px; display: none; }
+.acc-day-card.open .acc-day-body { display: block; }
+.rec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 99px; margin-bottom: 7px; background: rgba(4, 11, 28, 0.92); border: 1.4px solid rgba(56, 189, 248, 0.32); }
+body.light-theme .rec-row { background: #ffffff; }
+.rec-row:last-child { margin-bottom: 0; }
+.rec-slot-pill { min-width: 56px; text-align: center; padding: 4px 10px; border-radius: 99px; background: linear-gradient(90deg, #1d4ed8, #0284c7); color: #fff; font-size: 11.5px; font-weight: 900; }
+.rec-mid { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: center; }
+.rec-num { font-size: 18px; font-weight: 900; letter-spacing: 2px; color: var(--text); }
+.rec-acts { display: flex; align-items: center; gap: 10px; }
+.icon-act { background: transparent; border: none; font-size: 15px; cursor: pointer; padding: 2px; }
+
+/* ==================== TAB 3: AUDIT ==================== */
+.kpi-neon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 11px; }
+.kpi-neon { border-radius: 14px; padding: 9px 2px; text-align: center; background: rgba(6, 14, 34, 0.94); border: 2px solid var(--cyan); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+body.light-theme .kpi-neon { background: #ffffff; }
+.kpi-neon.k-blue { border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.32); }
+.kpi-neon.k-cyan { border-color: #00e5ff; box-shadow: 0 0 14px rgba(0, 229, 255, 0.32); }
+.kpi-neon.k-green { border-color: #00e676; box-shadow: 0 0 14px rgba(0, 230, 118, 0.32); }
+.kpi-neon.k-purple { border-color: #c084fc; box-shadow: 0 0 14px rgba(192, 132, 252, 0.32); }
+.kpi-neon.k-gold { border-color: #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.32); }
+.kpi-ico { font-size: 16px; line-height: 1; }
+.kpi-lbl { font-size: 9px; font-weight: 800; color: var(--muted); }
+.kpi-num { font-size: 20px; font-weight: 900; color: var(--text); line-height: 1.1; }
+.total-banner-card { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(6, 26, 58, 0.94), rgba(5, 13, 30, 0.95)); border: 1.8px solid #00e5ff; border-radius: 16px; padding: 12px 14px; margin-bottom: 11px; box-shadow: 0 0 20px rgba(0, 229, 255, 0.22); }
+.total-big-num { font-size: 38px; font-weight: 900; color: #00e5ff; line-height: 1; text-shadow: 0 0 16px rgba(0,229,255,0.55); }
+.donut-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.donut-legend { flex: 1; display: flex; flex-direction: column; gap: 7px; font-size: 11.5px; font-weight: 800; }
+.leg-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.leg-left { display: flex; align-items: center; gap: 6px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.rings-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
+.ring-item { display: flex; flex-direction: column; align-items: center; }
+
+.filter-row { display: flex; gap: 6px; margin-bottom: 9px; overflow-x: auto; }
+.filter-pill { padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #081229; border: 1px solid rgba(56, 189, 248, 0.32); color: var(--muted); cursor: pointer; flex-shrink: 0; }
+.filter-pill.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff; }
+.log-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 6px; border-bottom: 1px solid rgba(56, 189, 248, 0.16); font-size: 11.5px; }
+.log-item:last-child { border-bottom: none; }
+.log-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+/* ==================== TAB 4: RESEARCH ==================== */
+.res-subnav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+.res-subnav::-webkit-scrollbar { display: none; }
+.res-sub-btn { flex-shrink: 0; padding: 8px 11px; border-radius: 12px; cursor: pointer; background: rgba(6, 15, 36, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.32); color: #cbd5e1; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+body.light-theme .res-sub-btn { background: #ffffff; color: #334155; }
+.res-sub-btn.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+.res-pane { display: none; }
+.res-pane.active { display: block; }
+.slider-row { margin-bottom: 10px; }
+.slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+.slider-row input[type=range] { width: 100%; accent-color: var(--gold); }
+.patch-area { width: 100%; min-height: 76px; border-radius: 12px; background: #040919; border: 1.5px solid rgba(168, 85, 247, 0.55); color: #e9d5ff; padding: 9px; font-family: ui-monospace, monospace; font-size: 11.5px; outline: none; }
+.charts-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chart-box { background: #040a1a; border: 1.5px solid rgba(0, 229, 255, 0.3); border-radius: 12px; padding: 9px 7px; font-family: ui-monospace, monospace; font-size: 10px; line-height: 1.55; color: #e2e8f0; }
+.chart-box h4 { margin: 0 0 6px; font-family: inherit; font-size: 11.5px; color: var(--cyan); }
+
+/* ==================== TAB 5: SETTINGS ==================== */
+.set-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 11px; }
+.set-tab-btn { padding: 10px 8px; border-radius: 12px; cursor: pointer; background: rgba(6, 15, 36, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.35); color: #cbd5e1; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.set-tab-btn.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff; box-shadow: 0 0 16px rgba(56, 189, 248, 0.45); }
+.set-tab-btn.active-gold { background: linear-gradient(90deg, #b45309, #f59e0b); border-color: #fde047; color: #05070b; box-shadow: 0 0 16px rgba(250, 204, 21, 0.45); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 10px; border-bottom: 1px solid rgba(56, 189, 248, 0.18); }
+.set-row:last-child { border-bottom: none; }
+.set-row-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; }
+.app-info-card { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 15px; cursor: pointer; background: linear-gradient(90deg, rgba(29, 78, 216, 0.82), rgba(126, 34, 206, 0.82)); border: 1.5px solid #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); color: #fff; }
+
+/* ==================== PILLS, OVERLAYS & MODALS ==================== */
+.pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 900; }
+.pill-green { background: rgba(0, 230, 118, 0.18); border: 1px solid var(--green); color: #69f0ae; }
+.pill-orange { background: rgba(255, 159, 28, 0.18); border: 1px solid var(--amber); color: #ffd166; }
+.pill-cyan { background: rgba(0, 229, 255, 0.16); border: 1px solid var(--cyan); color: #7dd3fc; }
+.pill-violet { background: rgba(168, 85, 247, 0.2); border: 1px solid var(--violet); color: #e9d5ff; }
+.pill-gold { background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold); color: #fef08a; }
+.pill-red { background: rgba(255, 77, 109, 0.2); border: 1px solid var(--red); color: #fda4af; }
+
+.analysis-overlay { position: fixed; inset: 0; z-index: 95; background: #020510; display: none; flex-direction: column; }
+.analysis-overlay.show { display: flex; }
+.analysis-top { padding: 12px 14px; background: linear-gradient(90deg, #b45309, #ea580c, #d97706); color: #fff; font-weight: 900; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; }
+.analysis-scroll { flex: 1; overflow-y: auto; padding: 12px; max-width: 520px; width: 100%; margin: 0 auto; }
+.an-card { background: #071024; border: 1.5px solid rgba(255, 159, 28, 0.45); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.an-head { font-size: 12.5px; font-weight: 900; color: var(--amber); margin-bottom: 6px; }
+.an-line { font-size: 12.5px; line-height: 1.55; color: #e2e8f0; margin-bottom: 4px; }
+.an-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.analysis-footer { padding: 12px 14px 16px; background: rgba(2, 6, 18, 0.96); border-top: 1.5px solid rgba(0, 229, 255, 0.35); max-width: 520px; width: 100%; margin: 0 auto; }
+
+.bot-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 18, 0.86); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.bot-modal-backdrop.show { display: flex; }
+.bot-modal { width: 100%; max-width: 410px; border-radius: 18px; background: linear-gradient(180deg, #0b1936, #040a1a); border: 2px solid var(--amber); box-shadow: 0 0 34px rgba(255, 159, 28, 0.35); padding: 15px; color: #f8fafc; }
+.bot-timer-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 12px; }
+.bot-timer-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--amber)); width: 100%; transition: width 0.1s linear; }
+.edit-modal { width: 100%; max-width: 340px; border-radius: 16px; background: #08142e; border: 2px solid var(--cyan); padding: 16px; color: #fff; }
+
+/* ==================== BOTTOM NAV ==================== */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(3, 9, 24, 0.96); backdrop-filter: blur(14px); border-top: 1.5px solid rgba(0, 229, 255, 0.32); padding: 5px 4px 7px; }
+body.light-theme .bottom-nav { background: rgba(255,255,255,0.96); }
+.nav-item { position: relative; background: transparent; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; padding: 5px 2px; }
+.nav-ico { font-size: 19px; line-height: 1; }
+.nav-item.active { color: var(--cyan); }
+.nav-item.active::after { content: ""; position: absolute; bottom: -2px; width: 34px; height: 3px; border-radius: 99px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+/* Toast */
+.toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 150; background: #071530; border: 1.5px solid var(--cyan); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.22s; box-shadow: 0 6px 24px rgba(0, 229, 255, 0.3); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP HEADER ==================== -->
+<header class="app-header">
+  <div class="brand-left">
+    <div class="f2-orb">
+      <svg viewBox="0 0 64 64" width="46" height="46">
+        <defs>
+          <linearGradient id="orbBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+          <linearGradient id="orbGold" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+        </defs>
+        <ellipse cx="32" cy="32" rx="28" ry="18" fill="none" stroke="url(#orbGold)" stroke-width="2.6" transform="rotate(-24 32 32)" opacity="0.9"/>
+        <ellipse cx="32" cy="32" rx="28" ry="18" fill="none" stroke="url(#orbBlue)" stroke-width="2.6" transform="rotate(28 32 32)" opacity="0.95"/>
+        <circle cx="32" cy="32" r="21" fill="#061938" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="32" y="39" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="900" font-family="sans-serif">F2</text>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Formula Lab</div>
+      <div class="brand-row2">
+        <span class="pro-pill">V2.4 PRO</span>
+        <span class="engine-sub" id="syncStatusSub"><span class="live-dot"></span>Offline-First • 10-Day</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="btn-mini-cyan" id="btnPwaInstall" style="padding:4px 9px;font-size:10.5px;display:none;" onclick="triggerPwaInstall()">📲 Install</button>
+      <button class="hdr-ico-btn" onclick="switchTab('settings')" title="அமைப்பு">⚙️</button>
+    </div>
+    <div class="date-pill-wrap">
+      <button class="date-step-btn" onclick="shiftCalcDate(-1)">◀</button>
+      <span class="date-pill-txt" id="headerDateLabel" onclick="promptDateChange()">27-12-2026</span>
+      <button class="date-step-btn" onclick="shiftCalcDate(1)">▶</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: CALC ==================== -->
+  <section id="tab-calc" class="tab-page active">
+    <div class="slot-bar">
+      <button class="slot-btn" data-slot="1PM" onclick="handleSlotTap('1PM')"><span>1PM</span><span class="slot-sub" id="dot-1PM">🔒</span></button>
+      <button class="slot-btn" data-slot="3PM" onclick="handleSlotTap('3PM')"><span>3PM</span><span class="slot-sub" id="dot-3PM">🔒</span></button>
+      <button class="slot-btn" data-slot="6PM" onclick="handleSlotTap('6PM')"><span>6PM</span><span class="slot-sub" id="dot-6PM">🔒</span></button>
+      <button class="slot-btn" data-slot="8PM" onclick="handleSlotTap('8PM')"><span>8PM</span><span class="slot-sub" id="dot-8PM">🔒</span></button>
+    </div>
+    <div class="slot-meta-row">
+      <span id="slotModeHint">⚡ Auto-Active • மற்ற நேரங்கள் பூட்டப்பட்டுள்ளன (Double-Tap = Reverse)</span>
+      <button class="btn-mini-cyan" id="btnReturnAuto" onclick="resetToAutoSlot()">↺ Auto திரும்பு</button>
+    </div>
+
+    <!-- Glowing Gold & Blue MC Cards with STRICT 5 / 6 Digit Lock -->
+    <div class="mc-cards-2">
+      <div class="mc-card mc-card-gold" id="mc1Card">
+        <div class="mc-card-top">
+          <span class="mc-lbl-gold">👑 1.MC</span>
+          <span class="mc-len-badge" id="mc1Badge">0/5</span>
+        </div>
+        <input id="mc1" class="mc-inp" type="tel" inputmode="numeric" maxlength="5" placeholder="5 எண்கள்" oninput="onMcInput()">
+      </div>
+      <div class="mc-card mc-card-blue" id="mc2Card">
+        <div class="mc-card-top">
+          <span class="mc-lbl-blue">💎 2.MC</span>
+          <span class="mc-len-badge" id="mc2Badge">0/5</span>
+        </div>
+        <input id="mc2" class="mc-inp" type="tel" inputmode="numeric" maxlength="5" placeholder="5 எண்கள்" oninput="onMcInput()">
+      </div>
+    </div>
+
+    <!-- F2 BOT Neon Mascot Card -->
+    <div class="bot-banner">
+      <div class="bot-mascot">
+        <svg viewBox="0 0 64 64" width="48" height="48">
+          <defs><linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="5" r="3.5" fill="#00e676"/>
+          <rect x="13" y="14" width="38" height="27" rx="12" fill="url(#botBody)" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="18" y="20" width="28" height="15" rx="7" fill="#06142c"/>
+          <circle cx="26" cy="27.5" r="3.4" fill="#00e5ff"/><circle cx="38" cy="27.5" r="3.4" fill="#00e5ff"/>
+          <path d="M28 32 Q32 35 36 32" stroke="#00e676" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="20" y="43" width="24" height="16" rx="8" fill="url(#botBody)" stroke="#00e5ff" stroke-width="1.8"/>
+          <circle cx="32" cy="51" r="3" fill="#00e676"/>
+          <circle cx="54" cy="44" r="5" fill="#e2e8f0" stroke="#00e676" stroke-width="1.8"/>
+          <rect x="52" y="36" width="4" height="7" rx="2" fill="#e2e8f0"/>
+        </svg>
+      </div>
+      <div class="bot-copy" id="preRunBotText"></div>
+    </div>
+
+    <!-- 5 Neon Icon Toggle Switches -->
+    <div class="sw-grid">
+      <div class="sw-item on" data-sw="cChart" onclick="toggleSw('cChart')"><span class="sw-left">📊 C-Chart</span><div class="sw-track"><div class="sw-knob"></div></div></div>
+      <div class="sw-item on" data-sw="aChart" onclick="toggleSw('aChart')"><span class="sw-left">📈 A-Chart</span><div class="sw-track"><div class="sw-knob"></div></div></div>
+      <div class="sw-item on" data-sw="jump" onclick="toggleSw('jump')"><span class="sw-left">🏃 Jump [J]</span><div class="sw-track"><div class="sw-knob"></div></div></div>
+      <div class="sw-item on" data-sw="d1" onclick="toggleSw('d1')"><span class="sw-left">🚪 D1 Exit</span><div class="sw-track"><div class="sw-knob"></div></div></div>
+      <div class="sw-item full on" data-sw="preDbl" onclick="toggleSw('preDbl')"><span class="sw-left">🎲 Pre-Dbl (Double Watch)</span><div class="sw-track"><div class="sw-knob"></div></div></div>
+    </div>
+
+    <!-- Hero Neon Run Button + Save / Copy -->
+    <button class="btn btn-hero-run" onclick="runFormula(true)">⚡ கணக்கீடு (Run V2.4 Analysis) »</button>
+    <div class="btn-pair-row">
+      <button class="btn btn-gloss-blue" onclick="saveCurrentPrediction()">💾 பதிவில் சேமி</button>
+      <button class="btn btn-gloss-blue" onclick="copyCurrentReport()">📋 நகலெடு</button>
+    </div>
+
+    <!-- ENLARGED CLEAN BLUE & WHITE FINAL OUTPUT SHEET (DATE & TIME ONLY — NO BRANDING!) -->
+    <div id="finalOutputSection" style="display:none;">
+      <div class="poster-wrap">
+        <div class="poster-top">
+          <div class="poster-meta" id="pMeta">27-12-2026 • 1PM</div>
+          <div class="poster-strong" id="pStrong">STRONG: AB -- • BC -- • AC --</div>
+        </div>
+        <div class="poster-body">
+          <div class="poster-pill">Box Recommendation</div>
+          <div class="poster-box-grid" id="pMain6"></div>
+          <div class="poster-ds-grid">
+            <div class="poster-subbox">
+              <div class="poster-subhead">Double</div>
+              <div class="poster-subval" id="pDoubles">-- -- -- --</div>
+            </div>
+            <div class="poster-subbox">
+              <div class="poster-subhead">Single</div>
+              <div class="poster-subval" id="pSingles">-.-.-</div>
+            </div>
+          </div>
+          <div class="poster-bar">AB &nbsp; AC &nbsp; BC</div>
+          <div class="poster-pill" style="font-size:12px; padding:3px 16px; margin-bottom:7px;">Only direct</div>
+          <div class="poster-direct-grid" id="pDirect20"></div>
+        </div>
+      </div>
+      <div class="poster-tools">
+        <button class="mini-link-btn" onclick="openAnalysisOverlay()">🔍 அனலைஸ் மீண்டும் பார்</button>
+        <button class="mini-link-btn" onclick="downloadPosterPNG()">🖼️ போஸ்டர் PNG சேமி</button>
+      </div>
+    </div>
+
+    <!-- 10-DAY BOARD PENDING GOLD CARD -->
+    <div class="pend-gold-card">
+      <div class="sec-hdr" style="margin-bottom:3px; color:#fde047;">
+        <span>⚠️ 10-நாள் BOARD PENDING</span>
+        <span id="pendSlotBadge" style="font-size:10.5px; color:#7dd3fc;">27-12-2026 • 1PM</span>
+      </div>
+      <div style="font-size:10.5px; color:#cbd5e1; margin-bottom:6px; max-width:82%;">கடந்த 10 நாட்களில் வராத போர்டு எண்கள் மட்டும் (அடுத்த கணிப்பு வரை)</div>
+      <div class="pend-row"><span class="pend-lbl">A:</span><div class="pend-pills" id="pendA"></div></div>
+      <div class="pend-row"><span class="pend-lbl">B:</span><div class="pend-pills" id="pendB"></div></div>
+      <div class="pend-row"><span class="pend-lbl">C:</span><div class="pend-pills" id="pendC"></div></div>
+      <svg class="pend-trophy" viewBox="0 0 80 80">
+        <circle cx="40" cy="46" r="28" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" opacity="0.8"/>
+        <path d="M26 24 L32 14 L40 20 L48 14 L54 24 Z" fill="#fde047"/>
+        <rect x="25" y="48" width="6" height="14" rx="2" fill="#f59e0b"/>
+        <rect x="34" y="40" width="6" height="22" rx="2" fill="#fbbf24"/>
+        <rect x="43" y="34" width="6" height="28" rx="2" fill="#fde047"/>
+        <rect x="52" y="29" width="6" height="33" rx="2" fill="#fef08a"/>
+      </svg>
+    </div>
+
+    <!-- LIVE ACTIVE 10-DAY SLOT DATA VIEWER (AUTO-UPDATED PER SLOT!) -->
+    <div class="win10-card">
+      <div class="sec-hdr" style="margin-bottom:3px; color:#00e5ff;">
+        <span id="win10Title">📋 செயலில் உள்ள 10-நாள் டேட்டா (1PM ONLY)</span>
+        <span class="pill pill-cyan" id="win10Count">10 நாட்கள்</span>
+      </div>
+      <div id="win10Range" style="font-size:10.5px; color:var(--muted);"></div>
+      <div class="win10-grid" id="win10Grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: RECORDS / RESULT ==================== -->
+  <section id="tab-result" class="tab-page">
+    <div class="page-banner">
+      <div class="page-banner-title">📋 பதிவுகள் (Records)</div>
+      <button class="home-chip-btn" onclick="switchTab('calc')">🏠 முகப்பு</button>
+    </div>
+
+    <!-- Fast Auto-Save Result Entry -->
+    <div class="ncard ncard-green">
+      <div class="sec-hdr" style="color:#69f0ae;">
+        <span>⚡ ரிசல்ட் ஆட்டோ-சேவ்</span>
+        <span class="pill pill-cyan" id="resAutoBadge">1PM (AUTO)</span>
+      </div>
+      <div class="res-date-row">
+        <input id="resDate" type="date" class="dark-input">
+        <select id="resSlot" class="dark-select">
+          <option value="1PM">1PM</option><option value="3PM">3PM</option>
+          <option value="6PM">6PM</option><option value="8PM">8PM</option>
+        </select>
+      </div>
+      <div class="res-digits-wrap">
+        <input id="rd1" class="res-digit-inp" type="tel" inputmode="numeric" maxlength="1" oninput="digitAdvance(this, 'rd2')" onkeydown="digitBack(event, this, null)">
+        <input id="rd2" class="res-digit-inp" type="tel" inputmode="numeric" maxlength="1" oninput="digitAdvance(this, 'rd3')" onkeydown="digitBack(event, this, 'rd1')">
+        <input id="rd3" class="res-digit-inp" type="tel" inputmode="numeric" maxlength="1" oninput="digitAdvance(this, null)" onkeydown="digitBack(event, this, 'rd2')">
+      </div>
+      <button class="btn btn-gloss-green" style="width:100%;" id="btnSaveResult" onclick="saveResultAndRotate()">✓ சேமி & அடுத்த ஸ்லாட்டிற்கு மாறு</button>
+    </div>
+
+    <!-- Search + Slot-Specific Filter Bar -->
+    <div class="search-bar-wrap">
+      <div class="search-input-box">
+        <span>🔍</span>
+        <input id="recordSearch" type="text" placeholder="தேதி தேடுங்கள்... (உதா: 26-12)" oninput="renderResultsList()">
+      </div>
+      <button class="filter-sq-btn" onclick="toggleExpandAllDays()" title="அனைத்தும் விரி/சுருக்கு">↕️</button>
+    </div>
+    <div class="filter-row" id="recSlotFilterRow">
+      <button class="filter-pill active" onclick="setRecordSlotFilter('ALL', this)">அனைத்தும்</button>
+      <button class="filter-pill" onclick="setRecordSlotFilter('1PM', this)">1PM மட்டும்</button>
+      <button class="filter-pill" onclick="setRecordSlotFilter('3PM', this)">3PM மட்டும்</button>
+      <button class="filter-pill" onclick="setRecordSlotFilter('6PM', this)">6PM மட்டும்</button>
+      <button class="filter-pill" onclick="setRecordSlotFilter('8PM', this)">8PM மட்டும்</button>
+    </div>
+
+    <div id="savedResultsList"></div>
+
+    <div class="btn-pair-row" style="margin-top:10px;">
+      <button class="btn btn-gloss-green" onclick="exportRecordsCSV()">📥 Export (CSV)</button>
+      <button class="btn btn-gloss-purple" onclick="clearOldRecords()">🗑️ Clear Old Records</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: AUDIT (ANALYSIS) ==================== -->
+  <section id="tab-audit" class="tab-page">
+    <div class="page-banner">
+      <div class="page-banner-title">📊 ஆடிட் (Analysis)</div>
+      <button class="home-chip-btn" onclick="switchTab('calc')">🏠 முகப்பு</button>
+    </div>
+
+    <div class="kpi-neon-grid">
+      <div class="kpi-neon k-blue"><span class="kpi-ico">🧊</span><span class="kpi-lbl">3D Box</span><span class="kpi-num" id="k3d">0</span></div>
+      <div class="kpi-neon k-cyan"><span class="kpi-ico">🎯</span><span class="kpi-lbl">2/3 Miss</span><span class="kpi-num" id="k23">0</span></div>
+      <div class="kpi-neon k-green"><span class="kpi-ico">💍</span><span class="kpi-lbl">Double</span><span class="kpi-num" id="kDbl">0</span></div>
+      <div class="kpi-neon k-purple"><span class="kpi-ico">⭐</span><span class="kpi-lbl">Single</span><span class="kpi-num" id="kSgl">0</span></div>
+      <div class="kpi-neon k-gold"><span class="kpi-ico">📶</span><span class="kpi-lbl">Pair/D20</span><span class="kpi-num" id="kPair">0</span></div>
+    </div>
+
+    <div class="total-banner-card">
+      <div>
+        <div style="font-size:12px; font-weight:800; color:#bae6fd; margin-bottom:4px;">மொத்த பதிவு கணக்கு</div>
+        <div class="total-big-num" id="auditTotalSlots">0</div>
+      </div>
+      <svg viewBox="0 0 140 72" width="136" height="68">
+        <defs>
+          <linearGradient id="barG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+          <linearGradient id="barG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00e676"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+        </defs>
+        <rect x="8" y="48" width="16" height="20" rx="4" fill="url(#barG1)"/>
+        <rect x="32" y="38" width="16" height="30" rx="4" fill="url(#barG1)"/>
+        <rect x="56" y="30" width="16" height="38" rx="4" fill="url(#barG1)"/>
+        <rect x="80" y="22" width="16" height="46" rx="4" fill="url(#barG2)"/>
+        <rect x="104" y="14" width="16" height="54" rx="4" fill="url(#barG2)"/>
+        <path d="M12 42 Q58 34 114 8" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="118,5 107,7 114,16" fill="#00e5ff"/>
+      </svg>
+    </div>
+
+    <div class="ncard">
+      <div class="sec-hdr" style="color:#7dd3fc;"><span>🍩 பிரிவு வாரியான பகுப்பாய்வு</span></div>
+      <div class="donut-wrap">
+        <svg id="auditDonutSvg" viewBox="0 0 120 120" width="112" height="112"></svg>
+        <div class="donut-legend" id="auditDonutLegend"></div>
+      </div>
+    </div>
+
+    <div class="ncard">
+      <div class="sec-hdr" style="color:#69f0ae;"><span>💚 Slot Health (நேர வாரியான திறன்)</span></div>
+      <div class="rings-4-grid" id="slotHealthRings"></div>
+    </div>
+
+    <div class="ncard ncard-gold" id="deepAuditCard">
+      <div class="sec-hdr" style="color:#fde047;">
+        <span>🤖 F2 BOT — தினசரி ஆழப் பகுப்பாய்வு</span>
+        <span id="lossAlertPill" class="pill pill-green">Normal</span>
+      </div>
+      <div id="deepAuditBody" style="font-size:12px; line-height:1.55; color:#e2e8f0;"></div>
+    </div>
+
+    <div class="ncard">
+      <div class="sec-hdr" style="color:#7dd3fc;"><span>📜 கணிப்புப் பதிவுகள்</span></div>
+      <div class="filter-row" id="auditFilterRow">
+        <button class="filter-pill active" onclick="setAuditFilter('ALL', this)">All</button>
+        <button class="filter-pill" onclick="setAuditFilter('1PM', this)">1PM</button>
+        <button class="filter-pill" onclick="setAuditFilter('3PM', this)">3PM</button>
+        <button class="filter-pill" onclick="setAuditFilter('6PM', this)">6PM</button>
+        <button class="filter-pill" onclick="setAuditFilter('8PM', this)">8PM</button>
+      </div>
+      <div id="auditLogsList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: RESEARCH ==================== -->
+  <section id="tab-research" class="tab-page">
+    <div class="page-banner">
+      <div class="page-banner-title">🔬 ஆராய்ச்சி (Research)</div>
+      <button class="home-chip-btn" onclick="switchTab('calc')">🏠 முகப்பு</button>
+    </div>
+
+    <!-- PERMANENT TOP F2 BOT RESEARCH & PATCH ADVISOR CARD -->
+    <div class="bot-banner" style="margin-bottom:10px;">
+      <div class="bot-mascot">
+        <svg viewBox="0 0 64 64" width="48" height="48">
+          <defs><linearGradient id="botBody2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="5" r="3.5" fill="#00e676"/>
+          <rect x="13" y="14" width="38" height="27" rx="12" fill="url(#botBody2)" stroke="#00e676" stroke-width="2"/>
+          <rect x="18" y="20" width="28" height="15" rx="7" fill="#06142c"/>
+          <circle cx="26" cy="27.5" r="3.4" fill="#facc15"/><circle cx="38" cy="27.5" r="3.4" fill="#facc15"/>
+          <path d="M27 32 Q32 35 37 32" stroke="#00e676" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="20" y="43" width="24" height="16" rx="8" fill="url(#botBody2)" stroke="#00e676" stroke-width="1.8"/>
+          <circle cx="32" cy="51" r="3" fill="#00e5ff"/>
+        </svg>
+      </div>
+      <div class="bot-copy" id="researchBotTopText"></div>
+    </div>
+
+    <div class="res-subnav" id="resSubNav">
+      <button class="res-sub-btn active" onclick="switchResPane('vault', this)">📖 Formula Library</button>
+      <button class="res-sub-btn" onclick="switchResPane('patch', this)">🧩 Patch Studio</button>
+      <button class="res-sub-btn" onclick="switchResPane('charts', this)">📊 Reference Charts</button>
+      <button class="res-sub-btn" onclick="switchResPane('weekly', this)">🕒 Weekly Log</button>
+      <button class="res-sub-btn" onclick="switchResPane('reports', this)">📑 Reports</button>
+    </div>
+
+    <div class="res-pane active" id="pane-vault">
+      <div class="ncard ncard-green">
+        <div class="sec-hdr" style="color:#69f0ae;">
+          <span>🛡️ Original Formula Vault (LOCKED CORE)</span>
+          <span class="pill pill-green">PROTECTED</span>
+        </div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.55; margin-bottom:11px;">
+          அசல் விதிகள் (<b>0–9 Full Coverage</b>, <b>Max 2</b>, <b>No Doubles</b>, <b>10-நாள் நேரத் தனிமை</b>, <b>4 Core + 2 Adaptive</b>) நிரந்தரமாகப் பூட்டப்பட்டுள்ளன. எந்த அப்டேட்டும் அசல் ஃபார்முலாவைச் சிதைக்காது.
+        </div>
+        <button class="btn btn-gloss-gold" onclick="restoreOriginalCore()">↺ Restore Original V2.4 Core</button>
+      </div>
+
+      <div class="ncard ncard-violet">
+        <div class="sec-hdr" style="color:#e879f9;">
+          <span>🧩 PATCH & RULE STUDIO</span>
+          <span id="patchCountBadge1" class="pill pill-violet">0 PATCHES</span>
+        </div>
+        <div style="font-size:12px; line-height:1.7; color:#e2e8f0; margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;"><span>Double Prev-Repeat எடை (MC Common)</span><b style="color:var(--gold);" id="pPrevRep">+6</b></div>
+          <div style="display:flex;justify-content:space-between;"><span>Warm (2–3×) சமநிலை முன்னுரிமை</span><b style="color:var(--green);" id="pPrevWarm">+14</b></div>
+          <div style="display:flex;justify-content:space-between;"><span>Strong-Pair Merge 3D பாலம்</span><b style="color:var(--cyan);" id="pPrevBridge">+28</b></div>
+        </div>
+        <button class="btn btn-gloss-purple" style="width:100%;" onclick="switchResPane('patch', document.querySelectorAll('#resSubNav .res-sub-btn')[1])">🧩 Patch Studio திற</button>
+      </div>
+    </div>
+
+    <div class="res-pane" id="pane-patch">
+      <div class="ncard ncard-violet">
+        <div class="sec-hdr" style="color:#e879f9;">
+          <span>🧩 PATCH & RULE STUDIO</span>
+          <span id="patchCountBadge2" class="pill pill-violet">0 PATCHES</span>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Double Prev-Repeat எடை (MC Common)</span><span id="valRepW" style="color:var(--gold);">+6</span></div>
+          <input type="range" min="0" max="12" step="1" id="cfgRepeatBonus" oninput="updateRuleCfg()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Warm (2–3×) சமநிலை முன்னுரிமை</span><span id="valWarmW" style="color:var(--green);">+14</span></div>
+          <input type="range" min="4" max="24" step="2" id="cfgWarmBonus" oninput="updateRuleCfg()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Strong-Pair Merge 3D பாலம்</span><span id="valBridgeW" style="color:var(--cyan);">+28</span></div>
+          <input type="range" min="0" max="40" step="4" id="cfgBridgeBonus" oninput="updateRuleCfg()">
+        </div>
+        <div style="font-size:11px; color:var(--muted); font-weight:800; margin:8px 0 5px;">📥 JSON Patch Code இணைக்க:</div>
+        <textarea id="patchInput" class="patch-area" placeholder='{"name":"Patch-1","repeatBonus":8,"warmBonus":16,"bridgeBonus":32}'></textarea>
+        <div class="btn-pair-row" style="margin-top:8px; margin-bottom:4px;">
+          <button class="btn btn-gloss-blue" onclick="attachPatchCode()">⚡ Attach Patch</button>
+          <button class="btn btn-gloss-purple" onclick="clearAllPatches()">🗑️ Remove All</button>
+        </div>
+        <div id="activePatchesList" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <div class="res-pane" id="pane-charts">
+      <div class="ncard">
+        <div class="sec-hdr" style="color:#7dd3fc;"><span>🔒 FIXED REFERENCE CHARTS</span></div>
+        <div class="charts-2col">
+          <div class="chart-box" id="aChartBox"></div>
+          <div class="chart-box" id="cChartBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-pane" id="pane-weekly">
+      <div class="ncard ncard-green">
+        <div class="sec-hdr" style="color:#69f0ae;">
+          <span>🕒 வாராந்திர வெற்றிச் சேகரிப்பு</span>
+          <span class="pill pill-orange" id="weeklyCycleBadge">நாள் 1 / 7 ↻</span>
+        </div>
+        <div class="kpi-neon-grid" style="margin-bottom:9px;">
+          <div class="kpi-neon k-blue"><span class="kpi-lbl">3D</span><span class="kpi-num" id="w3d">0</span></div>
+          <div class="kpi-neon k-cyan"><span class="kpi-lbl">2/3</span><span class="kpi-num" id="w23">0</span></div>
+          <div class="kpi-neon k-green"><span class="kpi-lbl">Dbl</span><span class="kpi-num" id="wDbl">0</span></div>
+          <div class="kpi-neon k-purple"><span class="kpi-lbl">Sgl</span><span class="kpi-num" id="wSgl">0</span></div>
+          <div class="kpi-neon k-gold"><span class="kpi-lbl">Pair</span><span class="kpi-num" id="wPair">0</span></div>
+        </div>
+        <div id="weeklyWinLog"></div>
+        <button class="btn btn-gloss-gold" style="margin-top:9px;" onclick="manualResetWeek()">↻ புதிய வாரம் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div class="res-pane" id="pane-reports">
+      <div class="ncard">
+        <div class="sec-hdr" style="color:#fde047;"><span>📑 F2 BOT வாராந்திர அறிக்கை</span></div>
+        <div id="weeklyAdvisorText" style="font-size:12.5px; line-height:1.6; color:#e2e8f0; margin-bottom:11px;"></div>
+        <div class="btn-pair-row" style="margin-bottom:0;">
+          <button class="btn btn-gloss-blue" onclick="exportWeeklySummary()">📋 வாரம் Copy</button>
+          <button class="btn btn-gloss-green" onclick="exportRecordsCSV()">📥 CSV பதிவிறக்கு</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: SETTINGS ==================== -->
+  <section id="tab-settings" class="tab-page">
+    <div class="page-banner">
+      <div class="page-banner-title">⚙️ அமைப்பு (Settings)</div>
+      <button class="home-chip-btn" onclick="switchTab('calc')">🏠 முகப்பு</button>
+    </div>
+
+    <div class="set-mode-tabs">
+      <button class="set-tab-btn active" id="btnSetGen" onclick="switchSetMode('general')">⚙️ பொது அமைப்புகள்</button>
+      <button class="set-tab-btn" id="btnSetAdv" onclick="switchSetMode('advanced')">👑 மேம்பட்ட அமைப்புகள்</button>
+    </div>
+
+    <div id="set-general">
+      <div class="ncard" style="padding:4px 12px;">
+        <div class="set-row">
+          <div class="set-row-left"><span>🌙</span><span>கருப்பு / வெளிர் Theme</span></div>
+          <div class="sw-item on" id="swTheme" style="padding:4px 8px; border-radius:99px;" onclick="toggleAppTheme()">
+            <span style="font-size:12px;">☀️</span><div class="sw-track"><div class="sw-knob"></div></div>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-row-left"><span>🌐</span><span>மொழி தேர்வு</span></div>
+          <select id="langSelect" class="dark-select" style="width:116px; padding:6px 10px;" onchange="changeLanguage()">
+            <option value="ta">தமிழ்</option><option value="en">English</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div class="set-row-left"><span>🔔</span><span>F2 Bot அறிவிப்புகள்</span></div>
+          <div class="sw-item on" id="swNotif" style="padding:4px;" onclick="toggleNotifPref()"><div class="sw-track"><div class="sw-knob"></div></div></div>
+        </div>
+        <div class="set-row">
+          <div class="set-row-left"><span>☁️</span><span>தரவு காப்பு (Backup)</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-gloss-blue" style="padding:6px 12px; font-size:11.5px;" onclick="downloadBackup()">Backup</button>
+            <button class="btn btn-gloss-purple" style="padding:6px 10px; font-size:11.5px;" onclick="document.getElementById('restoreFile').click()">Restore</button>
+          </div>
+          <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="restoreBackup(event)">
+        </div>
+        <div class="set-row">
+          <div class="set-row-left"><span>✈️</span><span>ஆஃப்லைன் பயன்முறை</span></div>
+          <div class="sw-item on" id="swOffline" style="padding:4px;" onclick="toggleOfflineMode()"><div class="sw-track"><div class="sw-knob"></div></div></div>
+        </div>
+      </div>
+
+      <div class="app-info-card" onclick="showToast('Formula Lab V2.4 PRO • Build 1.1.0 • Core Locked')">
+        <div style="display:flex; align-items:center; gap:11px;">
+          <span style="font-size:24px;">ℹ️</span>
+          <div>
+            <div style="font-size:14px; font-weight:900;">App Info</div>
+            <div style="font-size:11.5px; opacity:0.9;">Formula Lab V2.4 PRO • Build 1.1.0</div>
+          </div>
+        </div>
+        <span style="font-size:18px; font-weight:900;">›</span>
+      </div>
+    </div>
+
+    <div id="set-advanced" style="display:none;">
+      <div class="ncard">
+        <div class="sec-hdr" style="color:#7dd3fc;">
+          <span>☁️ HYBRID FIREBASE CLOUD SYNC</span>
+          <span id="cloudPill" class="pill pill-green">OFFLINE</span>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:8px; line-height:1.45;">
+          Firebase Console → Realtime Database → Data தாவலில் இருக்கும் <b>https://...firebaseio.com</b> இணைப்பை இங்கே ஒட்டினால் ஆன்லைன் Sync இயங்கும்.
+        </div>
+        <input id="fbUrl" class="dark-input" placeholder="https://your-project-default-rtdb.firebaseio.com" style="margin-bottom:8px;">
+        <div class="btn-pair-row" style="margin-bottom:0;">
+          <button class="btn btn-gloss-blue" onclick="saveCloudConfig()">💾 URL சேமி</button>
+          <button class="btn btn-gloss-green" onclick="syncCloudNow()">☁️ Sync Now</button>
+        </div>
+      </div>
+
+      <div class="ncard ncard-red">
+        <div class="sec-hdr" style="color:#fda4af;"><span>⚠️ DANGER ZONE</span></div>
+        <button class="btn btn-gloss-purple" style="width:100%;" onclick="resetAllData()">🔄 Reset Default Data (13–26 Dec)</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FULL-SCREEN SCROLLABLE LIVE ANALYSIS ==================== -->
+<div class="analysis-overlay" id="analysisOverlay">
+  <div class="analysis-top">
+    <span id="anTopTitle">🟠 LIVE STEP-BY-STEP ANALYSIS</span>
+    <span style="font-size:11px;">↕ Scroll</span>
+  </div>
+  <div class="analysis-scroll" id="analysisBody"></div>
+  <div class="analysis-footer">
+    <button class="btn btn-hero-run" style="margin-bottom:4px;" onclick="closeAnalysisShowFinal()">⚡ Final Output காட்டு (Show Sheet) »</button>
+    <div style="text-align:center; font-size:10.5px; color:var(--amber); font-weight:800;">Final Output திறந்ததும் இந்த அனலைஸ் திரை தானாக மறைந்துவிடும்</div>
+  </div>
+</div>
+
+<!-- ==================== F2 BOT AUTO-FORENSIC POPUP ==================== -->
+<div class="bot-modal-backdrop" id="botModalBackdrop">
+  <div class="bot-modal">
+    <div class="sec-hdr" style="color:#fde047; margin-bottom:8px;">
+      <span>🤖 F2 BOT — உடனடி ஆடிட்</span>
+      <button class="mini-link-btn" style="padding:3px 9px;" onclick="closeBotModal()">✕ மூடு</button>
+    </div>
+    <div id="botModalContent" style="font-size:12.5px; line-height:1.55;"></div>
+    <div class="bot-timer-track"><div class="bot-timer-fill" id="botTimerFill"></div></div>
+    <div style="text-align:center; font-size:10px; color:var(--muted); margin-top:5px;">தானாக மறைந்து அடுத்த ஸ்லாட்டிற்குச் செல்லும்...</div>
+  </div>
+</div>
+
+<!-- ==================== EDIT RESULT MODAL ==================== -->
+<div class="bot-modal-backdrop" id="editModalBackdrop">
+  <div class="edit-modal">
+    <div class="sec-hdr" style="color:var(--cyan);"><span>✏️ ரிசல்ட் திருத்தம்</span></div>
+    <div id="editModalMeta" style="font-size:12px; color:var(--gold); font-weight:800; margin-bottom:10px;"></div>
+    <input id="editValInput" class="dark-input" type="tel" inputmode="numeric" maxlength="3" style="font-size:24px; text-align:center; letter-spacing:6px; margin-bottom:12px;">
+    <div class="btn-pair-row" style="margin-bottom:0;">
+      <button class="btn btn-gloss-green" onclick="confirmEditResult()">✓ மாற்று</button>
+      <button class="btn btn-gloss-blue" onclick="closeEditModal()">ரத்து</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOTTOM NAVIGATION ==================== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="calc" onclick="switchTab('calc')"><span class="nav-ico">🧮</span><span data-i18n="nav_calc">கணக்கு</span></button>
+  <button class="nav-item" data-tab="result" onclick="switchTab('result')"><span class="nav-ico">📝</span><span data-i18n="nav_result">ரிசல்ட்</span></button>
+  <button class="nav-item" data-tab="audit" onclick="switchTab('audit')"><span class="nav-ico">📊</span><span data-i18n="nav_audit">ஆடிட்</span></button>
+  <button class="nav-item" data-tab="research" onclick="switchTab('research')"><span class="nav-ico">🔬</span><span data-i18n="nav_research">ஆராய்ச்சி</span></button>
+  <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="nav-ico">⚙️</span><span data-i18n="nav_settings">அமைப்பு</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== LOCKED CORE CONSTANTS ====================
+const STORAGE_KEY = "FORMULA_LAB_V24_PRO_DB";
+const SLOTS = ["1PM", "3PM", "6PM", "8PM"];
+const SLOT_CROWN = { "1PM": "#00e676", "3PM": "#00e5ff", "6PM": "#c084fc", "8PM": "#facc15" };
+
+const A_CHART = Object.freeze({
+  "0":["01","03","04","06","07","09"], "1":["10","12","14","15","17","18"],
+  "2":["21","23","25","26","28","29"], "3":["30","32","34","36","37","39"],
+  "4":["40","41","43","45","47","48"], "5":["51","52","54","56","58","59"],
+  "6":["60","62","63","65","67","69"], "7":["70","71","73","74","76","78"],
+  "8":["81","82","84","85","87","89"], "9":["91","92","93","95","96","98"]
+});
+const C_CHART = Object.freeze({
+  "0":["20","50","10","70","90"], "1":["01","51","61","71","81"],
+  "2":["02","32","62","72","42","52"], "3":["13","63","93","23","83"],
+  "4":["04","24","34","94","14","54"], "5":["05","85","15","35","75","95"],
+  "6":["16","36","06","86","46"], "7":["07","47","27","57","87"],
+  "8":["48","18","38","58","78"], "9":["59","09","69","19","39","49"]
+});
+
+const DEFAULT_RESULTS = {
+  "2026-12-13": { "1PM":"751", "3PM":"795", "6PM":"839", "8PM":"149" },
+  "2026-12-14": { "1PM":"980", "3PM":"658", "6PM":"566", "8PM":"457" },
+  "2026-12-15": { "1PM":"472", "3PM":"644", "6PM":"169", "8PM":"216" },
+  "2026-12-16": { "1PM":"628", "3PM":"011", "6PM":"758", "8PM":"443" },
+  "2026-12-17": { "1PM":"283", "3PM":"475", "6PM":"031", "8PM":"197" },
+  "2026-12-18": { "1PM":"029", "3PM":"864", "6PM":"863", "8PM":"210" },
+  "2026-12-19": { "1PM":"666", "3PM":"339", "6PM":"595", "8PM":"026" },
+  "2026-12-20": { "1PM":"316", "3PM":"673", "6PM":"338", "8PM":"445" },
+  "2026-12-21": { "1PM":"075", "3PM":"015", "6PM":"227", "8PM":"997" },
+  "2026-12-22": { "1PM":"011", "3PM":"163", "6PM":"424", "8PM":"070" },
+  "2026-12-23": { "1PM":"517", "3PM":"366", "6PM":"804", "8PM":"376" },
+  "2026-12-24": { "1PM":"278", "3PM":"130", "6PM":"741", "8PM":"016" },
+  "2026-12-25": { "1PM":"136", "3PM":"156", "6PM":"159", "8PM":"826" },
+  "2026-12-26": { "1PM":"338", "3PM":"697", "6PM":"883", "8PM":"401" }
+};
+
+const CORE_DEFAULTS = Object.freeze({
+  repeatBonus: 6,
+  warmBonus: 14,
+  bridgeBonus: 28,
+  allowUUU: false,
+  freshHotBonus: 5
+});
+
+// ==================== STATE ====================
+let DB = loadDB();
+let currentDate = "2026-12-27";
+let currentSlot = "1PM";
+let manualOverride = false;
+let lastTapSlot = null;
+let lastTapTime = 0;
+let swState = { cChart: true, aChart: true, jump: true, d1: true, preDbl: true };
+let lastOutput = null;
+let auditFilter = "ALL";
+let recordSlotFilter = "ALL";
+let editTarget = null;
+let botTimerInterval = null;
+let expandAllDays = false;
+
+function requiredMcLen(slot) { return slot === "3PM" ? 6 : 5; }
+
+function defaultDB() {
+  return {
+    results: JSON.parse(JSON.stringify(DEFAULT_RESULTS)),
+    predictions: [],
+    weekStart: "2026-12-27",
+    coreConfig: { ...CORE_DEFAULTS },
+    patches: [],
+    cloudUrl: "",
+    prefs: { dark: true, lang: "ta", notif: true, offline: true }
+  };
+}
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultDB();
+    const p = JSON.parse(raw);
+    return {
+      ...defaultDB(), ...p,
+      coreConfig: { ...CORE_DEFAULTS, ...(p.coreConfig || {}) },
+      prefs: { dark: true, lang: "ta", notif: true, offline: true, ...(p.prefs || {}) }
+    };
+  } catch (e) { return defaultDB(); }
+}
+function saveDB() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch(e) {}
+  if (DB.cloudUrl && !DB.prefs.offline) autoPushCloudSilent();
+}
+
+// ==================== HELPERS ====================
+function inAChart(a, x) { return (A_CHART[String(a)] || []).includes(`${a}${x}`); }
+function inCChart(x, c) { return (C_CHART[String(c)] || []).includes(`${x}${c}`); }
+function hasDouble(s) { return s && s.length === 3 && (s[0]===s[1] || s[1]===s[2] || s[0]===s[2]); }
+function fmtDisplayDate(iso) { if (!iso || iso.length < 10) return iso; const [y,m,d] = iso.split("-"); return `${d}-${m}-${y}`; }
+function addDaysISO(iso, delta) { const [y,m,d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m-1, d+delta)).toISOString().slice(0,10); }
+function daysBetween(a, b) { return Math.floor((Date.parse(b+"T00:00:00Z") - Date.parse(a+"T00:00:00Z")) / 86400000); }
+function showToast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._tTimer); window._tTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function getEffectiveConfig() {
+  let cfg = { ...CORE_DEFAULTS, ...DB.coreConfig };
+  for (const p of DB.patches) {
+    if (p && typeof p === "object") {
+      if (typeof p.repeatBonus === "number") cfg.repeatBonus = p.repeatBonus;
+      if (typeof p.warmBonus === "number") cfg.warmBonus = p.warmBonus;
+      if (typeof p.bridgeBonus === "number") cfg.bridgeBonus = p.bridgeBonus;
+      if (typeof p.freshHotBonus === "number") cfg.freshHotBonus = p.freshHotBonus;
+      if (typeof p.allowUUU === "boolean") cfg.allowUUU = p.allowUUU;
+    }
+  }
+  return cfg;
+}
+
+// ==================== AUTO-ROTATION & STRICT MC LOCK ====================
+function computeNextAutoTarget() {
+  const dates = Object.keys(DB.results).sort();
+  if (!dates.length) return { date: "2026-12-27", slot: "1PM" };
+  const latest = dates[dates.length - 1];
+  const dayObj = DB.results[latest] || {};
+  for (const sl of SLOTS) {
+    if (!dayObj[sl] || dayObj[sl].length !== 3) return { date: latest, slot: sl };
+  }
+  return { date: addDaysISO(latest, 1), slot: "1PM" };
+}
+
+function updateMcConstraints(clearValues) {
+  const req = requiredMcLen(currentSlot);
+  const m1 = document.getElementById("mc1"), m2 = document.getElementById("mc2");
+  if (clearValues) { m1.value = ""; m2.value = ""; }
+  m1.maxLength = req; m2.maxLength = req;
+  m1.placeholder = `${req} எண்கள்`; m2.placeholder = `${req} எண்கள்`;
+  m1.value = m1.value.replace(/\D/g, "").slice(0, req);
+  m2.value = m2.value.replace(/\D/g, "").slice(0, req);
+  refreshMcBadges();
+}
+
+function refreshMcBadges() {
+  const req = requiredMcLen(currentSlot);
+  [["mc1", "mc1Badge", "mc1Card"], ["mc2", "mc2Badge", "mc2Card"]].forEach(([inpId, bId, cId]) => {
+    const len = document.getElementById(inpId).value.length;
+    const badge = document.getElementById(bId);
+    const card = document.getElementById(cId);
+    badge.textContent = len === req ? `${len}/${req} ✓` : `${len}/${req}`;
+    badge.className = "mc-len-badge" + (len === req ? " ok" : (len > 0 ? " err" : ""));
+    card.classList.toggle("mc-ok", len === req);
+    card.classList.remove("mc-err");
+  });
+}
+
+function syncAutoTarget(clearInputs) {
+  if (!manualOverride) {
+    const nxt = computeNextAutoTarget();
+    currentDate = nxt.date;
+    currentSlot = nxt.slot;
+  }
+  updateMcConstraints(Boolean(clearInputs));
+  updateHeaderAndSlots();
+  updatePendingAndWindowCards();
+  updatePreRunBot();
+  syncResultFormToAuto();
+}
+
+function resetToAutoSlot() {
+  manualOverride = false;
+  document.getElementById("finalOutputSection").style.display = "none";
+  syncAutoTarget(true);
+  showToast(`⚡ Auto-Active: ${fmtDisplayDate(currentDate)} • ${currentSlot}`);
+}
+function shiftCalcDate(delta) {
+  manualOverride = true;
+  currentDate = addDaysISO(currentDate, delta);
+  updateHeaderAndSlots();
+  updatePendingAndWindowCards();
+  updatePreRunBot();
+}
+function promptDateChange() {
+  const inp = prompt("தேதியை YYYY-MM-DD வடிவில் உள்ளிடவும்:", currentDate);
+  if (inp && /^\d{4}-\d{2}-\d{2}$/.test(inp.trim())) {
+    manualOverride = true; currentDate = inp.trim();
+    updateHeaderAndSlots(); updatePendingAndWindowCards(); updatePreRunBot();
+  }
+}
+function handleSlotTap(slot) {
+  const now = Date.now();
+  if (slot === currentSlot) { lastTapSlot = slot; lastTapTime = now; return; }
+  if (lastTapSlot === slot && (now - lastTapTime) < 420) {
+    manualOverride = true;
+    currentSlot = slot;
+    lastTapSlot = null;
+    document.getElementById("finalOutputSection").style.display = "none";
+    updateMcConstraints(false);
+    updateHeaderAndSlots();
+    updatePendingAndWindowCards();
+    updatePreRunBot();
+    showToast(`🔓 ${slot} திறக்கப்பட்டது (${requiredMcLen(slot)} எண் MC • ${slot} டேட்டா)`);
+  } else {
+    lastTapSlot = slot; lastTapTime = now;
+    showToast(`🔒 ${slot} பூட்டப்பட்டுள்ளது — Reverse மாற்ற Double-Tap செய்க`);
+  }
+}
+
+function updateHeaderAndSlots() {
+  document.getElementById("headerDateLabel").textContent = fmtDisplayDate(currentDate);
+  const dayObj = DB.results[currentDate] || {};
+  document.querySelectorAll(".slot-btn").forEach(btn => {
+    const sl = btn.dataset.slot;
+    const isDone = dayObj[sl] && dayObj[sl].length === 3;
+    btn.classList.remove("active", "override", "done");
+    if (isDone) btn.classList.add("done");
+    if (sl === currentSlot) btn.classList.add(manualOverride ? "override" : "active");
+    document.getElementById("dot-" + sl).textContent = sl === currentSlot
+      ? (manualOverride ? "🔓 Reverse" : "● Active")
+      : (isDone ? `✓ ${dayObj[sl]} 🔒` : "🔒");
+  });
+  const req = requiredMcLen(currentSlot);
+  document.getElementById("slotModeHint").textContent = manualOverride
+    ? `🟠 Reverse Mode: ${fmtDisplayDate(currentDate)} • ${currentSlot} (${req} எண் MC)`
+    : `⚡ Auto-Active: ${currentSlot} (${req} எண் MC) • மற்றவை 🔒 (Double-Tap)`;
+  document.getElementById("btnReturnAuto").style.display = manualOverride ? "inline-block" : "none";
+}
+
+function toggleSw(key) {
+  swState[key] = !swState[key];
+  const el = document.querySelector(`.sw-item[data-sw="${key}"]`);
+  if (el) el.classList.toggle("on", swState[key]);
+}
+
+// ==================== 10-DAY WINDOW STATS + DISPLAY ====================
+function getWindowStats(slot, targetDate) {
+  const dates = Object.keys(DB.results)
+    .filter(d => d < targetDate && DB.results[d][slot] && DB.results[d][slot].length === 3)
+    .sort();
+  const win = dates.slice(-10).map(d => ({ date: d, val: DB.results[d][slot] }));
+  const total = win.length;
+  const counts = Array(10).fill(0);
+  const posCounts = [Array(10).fill(0), Array(10).fill(0), Array(10).fill(0)];
+  const lastIdx = Array(10).fill(-1);
+  const seenPairs = { AB: new Set(), BC: new Set(), AC: new Set() };
+  const recentDbl = new Set();
+
+  win.forEach((row, idx) => {
+    const v = row.val;
+    for (let p = 0; p < 3; p++) { const d = Number(v[p]); counts[d]++; posCounts[p][d]++; lastIdx[d] = idx; }
+    seenPairs.AB.add(v[0]+v[1]); seenPairs.BC.add(v[1]+v[2]); seenPairs.AC.add(v[0]+v[2]);
+    if (hasDouble(v) && idx >= total - 2) {
+      if (v[0]===v[1] || v[0]===v[2]) recentDbl.add(Number(v[0]));
+      if (v[1]===v[2]) recentDbl.add(Number(v[1]));
+    }
+  });
+  const gap = counts.map((_, d) => lastIdx[d] === -1 ? total : total - 1 - lastIdx[d]);
+  const boardsPendCnt = counts.map((_, d) => [0,1,2].reduce((a, p) => a + (posCounts[p][d] === 0 ? 1 : 0), 0));
+  const pending = [0,1,2].map(p => { const arr = []; for (let d=0; d<=9; d++) if (posCounts[p][d]===0) arr.push(d); return arr; });
+  const lastDigits = new Set(total ? win[total-1].val.split("").map(Number) : []);
+  const d1Digits = new Set(total ? win[0].val.split("").map(Number) : []);
+
+  let jumpDigits = new Set(), jumpSrc = null;
+  if (slot === "1PM") {
+    const p8 = Object.keys(DB.results).filter(d => d < targetDate && DB.results[d]["8PM"] && DB.results[d]["8PM"].length === 3).sort();
+    if (p8.length) { const ld = p8[p8.length-1]; jumpSrc = { date: ld, val: DB.results[ld]["8PM"] }; jumpDigits = new Set(jumpSrc.val.split("").map(Number)); }
+  }
+  return { win, total, counts, posCounts, gap, boardsPendCnt, pending, seenPairs, recentDbl, lastDigits, d1Digits, jumpDigits, jumpSrc };
+}
+
+function updatePendingAndWindowCards() {
+  const st = getWindowStats(currentSlot, currentDate);
+  // 1. Board Pending Card
+  document.getElementById("pendSlotBadge").textContent = `${fmtDisplayDate(currentDate)} • ${currentSlot}`;
+  ["A", "B", "C"].forEach((lbl, idx) => {
+    const box = document.getElementById("pend" + lbl), list = st.pending[idx];
+    if (!list.length) { box.innerHTML = `<span style="font-size:11px;color:var(--muted);">இல்லை</span>`; return; }
+    box.innerHTML = list.map(d => {
+      const cls = st.boardsPendCnt[d]===3 ? "c-red" : (st.boardsPendCnt[d]===2 ? "c-pink" : (idx===2 ? "c-cyan" : ""));
+      return `<span class="p-chip ${cls}">${d}</span>`;
+    }).join("");
+  });
+
+  // 2. Live 10-Day Active Slot Data Viewer
+  document.getElementById("win10Title").textContent = `📋 செயலில் உள்ள 10-நாள் டேட்டா (${currentSlot} ONLY)`;
+  document.getElementById("win10Count").textContent = `${st.total} நாட்கள்`;
+  const rangeStr = st.total
+    ? `${fmtDisplayDate(st.win[0].date)} → ${fmtDisplayDate(st.win[st.total-1].date)} | D1 Exit: ${st.win[0].val}${st.jumpSrc ? ` | Jump [8PM]: ${st.jumpSrc.val}` : ""}`
+    : "இந்த நேரத்திற்கான முந்தைய டேட்டா இல்லை";
+  document.getElementById("win10Range").textContent = rangeStr;
+  document.getElementById("win10Grid").innerHTML = st.win.map((row, idx) => {
+    const isD1 = idx === 0;
+    const isLast = idx === st.total - 1;
+    return `
+      <div class="win10-cell ${isD1 ? 'd1' : (isLast ? 'latest' : '')}">
+        <div class="win10-dt">${fmtDisplayDate(row.date).slice(0,5)}</div>
+        <div class="win10-val">${row.val}</div>
+        <div class="win10-tag" style="color:${isD1 ? 'var(--amber)' : (isLast ? 'var(--green)' : 'var(--muted)')};">
+          ${isD1 ? 'D1 EXIT' : (isLast ? 'LATEST' : `D${idx+1}`)}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function onMcInput() {
+  const req = requiredMcLen(currentSlot);
+  const m1 = document.getElementById("mc1"), m2 = document.getElementById("mc2");
+  m1.value = m1.value.replace(/\D/g, "").slice(0, req);
+  m2.value = m2.value.replace(/\D/g, "").slice(0, req);
+  refreshMcBadges();
+  updatePreRunBot();
+}
+
+function updatePreRunBot() {
+  const req = requiredMcLen(currentSlot);
+  const mc1 = document.getElementById("mc1").value.trim();
+  const mc2 = document.getElementById("mc2").value.trim();
+  const st = getWindowStats(currentSlot, currentDate);
+  const el = document.getElementById("preRunBotText");
+  if (mc1.length < req || mc2.length < req) {
+    const p3 = []; for (let d=0; d<=9; d++) if (st.boardsPendCnt[d] === 3) p3.push(d);
+    const jTxt = st.jumpSrc ? `Jump [J]: <b>${st.jumpSrc.val}</b>` : `D1: <b>${st.win.length ? st.win[0].val : "---"}</b>`;
+    el.innerHTML = `<b>F2 BOT (${currentSlot}):</b> ${st.total}-நாள் ${currentSlot} டேட்டா தயார் (${jTxt}${p3.length ? ` | 3B-Pend: <b>${p3.join(",")}</b>` : ""})<br>1.MC & 2.MC இரண்டிலும் சரியாக <b>${req} எண்கள்</b> உள்ளிடவும்.`;
+    return;
+  }
+  const mcC = Array(10).fill(0);
+  (mc1 + mc2).split("").forEach(ch => mcC[Number(ch)]++);
+  const U = [], C = [], M = [];
+  for (let d=0; d<=9; d++) { if (mcC[d]===0) M.push(d); else if (mcC[d]===1) U.push(d); else C.push(d); }
+  const repCommon = C.filter(d => st.lastDigits.has(d));
+  const p2 = []; for (let d=0; d<=9; d++) if (st.boardsPendCnt[d] === 2) p2.push(d);
+  const notes = [];
+  if (repCommon.length) notes.push(`🔥 Repeat Dbl: <b>${repCommon.map(d=>`${d}${d}`).join(",")}</b>`);
+  if (p2.length) notes.push(`🟠 2B-Pend: <b>${p2.join(",")}</b>`);
+  if (st.jumpSrc) notes.push(`⚡ Jump: <b>${st.jumpSrc.val}</b>`);
+  el.innerHTML = `<b>F2 BOT (${currentSlot} • ${req}/${req} ✓):</b> U[${U.join("")}] • C[${C.join("")}] • M[${M.join("")}]<br>${notes.join(" • ") || "சமநிலையான MC பரவல் — கணக்கீடு தயார்."}`;
+}
+
+// ==================== V2.4 PRO FORMULA ENGINE ====================
+function computeV24(slot, targetDate, mc1, mc2, sw) {
+  const cfg = getEffectiveConfig();
+  const st = getWindowStats(slot, targetDate);
+  const { win, total, counts, posCounts, gap, boardsPendCnt, pending, seenPairs, recentDbl, lastDigits, d1Digits, jumpDigits, jumpSrc } = st;
+
+  const mcCounts = Array(10).fill(0);
+  (mc1 + mc2).split("").forEach(ch => { if (ch >= "0" && ch <= "9") mcCounts[Number(ch)]++; });
+  const mcCat = mcCounts.map(c => c === 0 ? "M" : (c === 1 ? "U" : "C"));
+  const mcLists = { U: [], C: [], M: [] };
+  for (let d=0; d<=9; d++) mcLists[mcCat[d]].push(d);
+  const hwcCat = counts.map(c => c >= 4 ? "H" : (c >= 2 ? "W" : "C"));
+  const allD = [0,1,2,3,4,5,6,7,8,9];
+
+  // 1. Singles
+  const s1 = [...allD].sort((a, b) => (boardsPendCnt[b]*10 + gap[b]) - (boardsPendCnt[a]*10 + gap[a]))[0];
+  const catRank = { M: 3, U: 2, C: 1 };
+  const s2 = allD.filter(d => d !== s1).sort((a, b) => {
+    const ta = counts[a]>=4 ? 3 : (counts[a]>=2 ? 2 : 1), tb = counts[b]>=4 ? 3 : (counts[b]>=2 ? 2 : 1);
+    if (tb !== ta) return tb - ta;
+    if (catRank[mcCat[b]] !== catRank[mcCat[a]]) return catRank[mcCat[b]] - catRank[mcCat[a]];
+    if (counts[b] !== counts[a]) return counts[b] - counts[a];
+    return gap[b] - gap[a];
+  })[0];
+  const s3 = allD.filter(d => d !== s1 && d !== s2).sort((a, b) =>
+    (boardsPendCnt[b]*4 + counts[b]*2 + gap[b]) - (boardsPendCnt[a]*4 + counts[a]*2 + gap[a])
+  )[0];
+  const singleSet = new Set([s1, s2]);
+
+  function digitScore(d) {
+    let sc = counts[d]*2.4 + (counts[d]>=4 ? 2.2 : 0) + (counts[d]>=2 && counts[d]<=3 ? 3.2 : 0)
+           + boardsPendCnt[d]*2.2 + (boardsPendCnt[d]===2 && counts[d]>=1 ? 2.5 : 0)
+           + (gap[d]>=3 ? 1.0 : 0) + (gap[d]<=1 ? 1.2 : 0);
+    if (mcCat[d] === "C") sc += 2.8;
+    if (sw.jump && slot === "1PM" && jumpDigits.has(d)) sc += 1.2;
+    if (sw.d1 && d1Digits.has(d)) sc += 0.9;
+    if (singleSet.has(d)) sc += 1.5;
+    return sc;
+  }
+
+  // 2. Locked Double 4 (Pending, MC Common + PrevRep, Fresh Hot, Single s2 / Top Score)
+  const dblChosen = [], dblMeta = [];
+  const pickDbl = (list, title, fn) => {
+    for (const d of list) { if (!dblChosen.includes(d)) { dblChosen.push(d); dblMeta.push({ val:`${d}${d}`, digit:d, title, reason:fn(d) }); return; } }
+  };
+  const pendOrd = [...allD].sort((a, b) =>
+    (boardsPendCnt[b]*10 + gap[b] + (sw.preDbl && !lastDigits.has(b) ? 2 : 0) - (recentDbl.has(b) ? 3 : 0)) -
+    (boardsPendCnt[a]*10 + gap[a] + (sw.preDbl && !lastDigits.has(a) ? 2 : 0) - (recentDbl.has(a) ? 3 : 0))
+  );
+  const mcCommonList = allD.filter(d => mcCounts[d] >= 2).sort((a, b) =>
+    ((lastDigits.has(b) ? cfg.repeatBonus : 0) + counts[b]*3 + mcCounts[b]*2) -
+    ((lastDigits.has(a) ? cfg.repeatBonus : 0) + counts[a]*3 + mcCounts[a]*2)
+  );
+  const hotOrd = [...allD].sort((a, b) =>
+    (counts[b]*4 + (sw.preDbl && !lastDigits.has(b) ? cfg.freshHotBonus : 0)) -
+    (counts[a]*4 + (sw.preDbl && !lastDigits.has(a) ? cfg.freshHotBonus : 0))
+  );
+  const supOrd = [s2, ...[...allD].sort((a, b) => digitScore(b) - digitScore(a))];
+  pickDbl(pendOrd, "Pending", d => `${boardsPendCnt[d]}B-Pend`);
+  pickDbl(mcCommonList.length ? mcCommonList : pendOrd, "MC Common+Rep", d => `MC(${mcCounts[d]}×)·${counts[d]}×${lastDigits.has(d) ? "·PrevRep" : ""}`);
+  pickDbl(hotOrd, "Fresh Hot", d => `Hot(${counts[d]}×)${!lastDigits.has(d) ? "·Fresh" : ""}`);
+  pickDbl(supOrd, "Single2/Score", d => d === s2 ? "Single s2" : "Score");
+  const dblRootSet = new Set(dblChosen.slice(0, 3));
+
+  // 3. Anchor-First Distinct Strong Pair 3 (No duplicate identical pair across AB/BC/AC!)
+  const usedStrongPairs = new Set();
+  function pickAnchorPair(board, mode) {
+    const pIdx = board === "AB" ? [0,1] : (board === "BC" ? [1,2] : [0,2]);
+    const cands = [];
+    for (let x=0; x<=9; x++) for (let y=0; y<=9; y++) {
+      if (x === y) continue;
+      const pair = `${x}${y}`, seen = seenPairs[board].has(pair);
+      const px = posCounts[pIdx[0]][x] === 0, py = posCounts[pIdx[1]][y] === 0;
+      let sc = Math.min(counts[x], 5)*1.5 + Math.min(counts[y], 5)*1.5 + (seen ? -4.5 : 5.5);
+      if (mcCat[x] === "C") sc += 1.2;
+      if (mcCat[y] === "C") sc += 1.2;
+      if (usedStrongPairs.has(pair)) sc -= 18;
+      const tags = [px && py ? "Pend×Pend" : (px !== py ? "Pend×Active" : "Active×Active")];
+      if (mode === "MIX") { if (px !== py) sc += 11; if (sw.aChart && inAChart(x,y)) { sc += 4.5; tags.push("A-Chart"); } }
+      else if (mode === "PP") { if (px && py) sc += 12; else if (px || py) sc += 4; if (sw.cChart && inCChart(x,y)) { sc += 4.5; tags.push("C-Chart"); } }
+      else { if (sw.cChart && inCChart(x,y)) { sc += 7; tags.push("C-Chart"); } if (sw.aChart && inAChart(x,y)) { sc += 4.5; tags.push("A-Chart"); } if (px || py) sc += 2.5; }
+      cands.push({ pair, x, y, sc, why: tags.join(", "), seen });
+    }
+    cands.sort((a, b) => b.sc - a.sc);
+    usedStrongPairs.add(cands[0].pair);
+    return cands[0];
+  }
+
+  const pairs = { AB: pickAnchorPair("AB", "MIX"), BC: pickAnchorPair("BC", "PP"), AC: pickAnchorPair("AC", "CHART") };
+  const pairList = [pairs.AB.pair, pairs.BC.pair, pairs.AC.pair];
+  const mergedTriplets = new Set();
+  const strongUnorderedPairs = new Set(pairList.map(p => p.split("").sort().join("")));
+  for (let i=0; i<pairList.length; i++) for (let j=i+1; j<pairList.length; j++) {
+    const set = new Set([...pairList[i], ...pairList[j]]);
+    if (set.size === 3) mergedTriplets.add([...set].sort().join(""));
+  }
+
+  // 4. Multiplicity 0-9 (8 digits x 2, 2 digits x 1 = 18)
+  const multRank = [...allD].sort((a, b) => {
+    const scoreM = d => {
+      let s = 0;
+      if (counts[d] <= 1 && boardsPendCnt[d] < 3) s -= 24;
+      if (boardsPendCnt[d] === 2 && counts[d] >= 1) s += 9; // Active 2-Board Pending (30% hit rate!)
+      if (boardsPendCnt[d] === 3 && gap[d] >= 8) s += 15;
+      if (mcCat[d] === "C") s += 13;
+      if (counts[d] >= 2 && counts[d] <= 3) s += 9;
+      if (counts[d] >= 4) s += 7;
+      if (dblRootSet.has(d)) s += 6;
+      if (singleSet.has(d)) s += 5;
+      if (pairList.some(p => p.includes(String(d)))) s += 6;
+      return s + digitScore(d) * 0.4;
+    };
+    return scoreM(b) - scoreM(a);
+  });
+  const mult = Array(10).fill(1);
+  for (let i = 0; i < 8; i++) mult[multRank[i]] = 2;
+
+  function tripletScore(a, b, c) {
+    const arr = [a, b, c].sort((x, y) => x - y), key = arr.join("");
+    let sc = 0;
+    const cats = arr.map(d => mcCat[d]);
+    const mcKey = "U".repeat(cats.filter(x=>x==="U").length) + "C".repeat(cats.filter(x=>x==="C").length) + "M".repeat(cats.filter(x=>x==="M").length);
+    if (mcKey === "UUU") sc += cfg.allowUUU ? 2 : -44;
+    else if (mcKey === "MMM") sc -= 34;
+    else if (mcKey === "CCC") sc -= 18;
+    else if (mcKey === "UCM" || mcKey === "UCC" || mcKey === "CCM") sc += 15;
+    else if (mcKey === "UUC" || mcKey === "UMM") sc += 11;
+    else sc += 7;
+
+    const hw = arr.map(d => hwcCat[d]);
+    const hN = hw.filter(x=>x==="H").length, wN = hw.filter(x=>x==="W").length, coldN = hw.filter(x=>x==="C").length;
+    if (wN >= 1 && coldN === 0) sc += cfg.warmBonus;
+    else if (wN >= 1 && coldN === 1) sc += Math.round(cfg.warmBonus * 0.72);
+    else if (hN === 3) sc -= 18;
+    else if (coldN >= 2) sc -= 22;
+
+    if (mergedTriplets.has(key)) sc += cfg.bridgeBonus;
+    let spEdges = 0;
+    [`${arr[0]}${arr[1]}`, `${arr[1]}${arr[2]}`, `${arr[0]}${arr[2]}`].forEach(e => { if (strongUnorderedPairs.has(e)) spEdges++; });
+    sc += spEdges * 9.5;
+    const dRoots = arr.filter(d => dblRootSet.has(d)).length;
+    if (dRoots === 2) sc += 8; else if (dRoots === 1) sc += 3.5;
+
+    // 2-Board Pending active break synergy
+    const p2Active = arr.filter(d => boardsPendCnt[d] === 2 && counts[d] >= 1).length;
+    if (p2Active === 1) sc += 4;
+
+    const perms = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+    let bestP = -999;
+    for (const p of perms) {
+      const x = arr[p[0]], y = arr[p[1]], z = arr[p[2]];
+      let ps = (posCounts[0][x]===0?3.2:0) + (posCounts[1][y]===0?3.2:0) + (posCounts[2][z]===0?3.2:0);
+      if (sw.aChart && inAChart(x, y)) ps += 2.2;
+      if (sw.cChart && inCChart(y, z)) ps += 2.6;
+      if (sw.cChart && inCChart(x, z)) ps += 2.2;
+      if (`${x}${y}` === pairs.AB.pair) ps += 3;
+      if (`${y}${z}` === pairs.BC.pair) ps += 3;
+      if (`${x}${z}` === pairs.AC.pair) ps += 3;
+      if (ps > bestP) bestP = ps;
+    }
+    return { sc: sc + bestP * 0.7, mcKey };
+  }
+
+  const allTriplets = [];
+  for (let a=0; a<=7; a++) for (let b=a+1; b<=8; b++) for (let c=b+1; c<=9; c++) {
+    const ts = tripletScore(a, b, c);
+    allTriplets.push({ digits: [a, b, c], key: `${a}${b}${c}`, sc: ts.sc, mcKey: ts.mcKey });
+  }
+  allTriplets.sort((x, y) => y.sc - x.sc);
+
+  // Exact Partition with Soft Category-Diversity Bonus (4 Core + 2 Adaptive auto-spread!)
+  let bestSol = null, bestTotal = -1e9, nodes = 0;
+  const rem = [...mult], cur = [], usedK = new Set(), catFreq = {};
+  function searchPartition(step, acc) {
+    if (nodes > 18000) return;
+    nodes++;
+    if (step === 6) { if (acc > bestTotal) { bestTotal = acc; bestSol = [...cur]; } return; }
+    let pivot = rem.findIndex(v => v === 1);
+    if (pivot === -1) pivot = rem.findIndex(v => v > 0);
+    let tried = 0;
+    const maxB = step < 3 ? 16 : 12;
+    for (let i = 0; i < allTriplets.length; i++) {
+      const t = allTriplets[i], [a, b, c] = t.digits;
+      if (a !== pivot && b !== pivot && c !== pivot) continue;
+      if (rem[a] <= 0 || rem[b] <= 0 || rem[c] <= 0 || usedK.has(t.key)) continue;
+      const prevF = catFreq[t.mcKey] || 0;
+      const divPen = prevF >= 2 ? -10 : (prevF === 1 ? -3 : 4);
+      rem[a]--; rem[b]--; rem[c]--; usedK.add(t.key); catFreq[t.mcKey] = prevF + 1; cur.push(t);
+      searchPartition(step + 1, acc + t.sc + divPen);
+      cur.pop(); catFreq[t.mcKey] = prevF; usedK.delete(t.key); rem[a]++; rem[b]++; rem[c]++;
+      tried++;
+      if (tried >= maxB && bestSol) break;
+    }
+  }
+  searchPartition(0, 0);
+  if (!bestSol) {
+    const pool = []; for (let d=0; d<=9; d++) for (let k=0; k<mult[d]; k++) pool.push(d);
+    bestSol = []; for (let i=0; i<6; i++) { const d3 = [pool[i], pool[i+6], pool[i+12]]; bestSol.push({ digits: d3, key: [...d3].sort().join(""), sc: 0 }); }
+  }
+
+  const perms = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const main6 = bestSol.map((t, idx) => {
+    let bestArr = t.digits, bestP = -1e9;
+    for (const p of perms) {
+      const x = t.digits[p[0]], y = t.digits[p[1]], z = t.digits[p[2]];
+      let ps = (posCounts[0][x]===0?4.2:posCounts[0][x]*0.2) + (posCounts[1][y]===0?4.2:(counts[y]>=4?1.5:0)+posCounts[1][y]*0.4) + (posCounts[2][z]===0?4.2:(counts[z]>=4?1.5:0)+posCounts[2][z]*0.4);
+      if (sw.aChart && inAChart(x, y)) ps += 2.6;
+      if (sw.aChart && inAChart(x, z)) ps += 1.5;
+      if (sw.cChart && inCChart(y, z)) ps += 3.0;
+      if (sw.cChart && inCChart(x, z)) ps += 2.4;
+      if (`${x}${y}` === pairs.AB.pair) ps += 6;
+      if (`${y}${z}` === pairs.BC.pair) ps += 6;
+      if (`${x}${z}` === pairs.AC.pair) ps += 6;
+      if (ps > bestP) { bestP = ps; bestArr = [x, y, z]; }
+    }
+    return {
+      name: `COMBO-${idx+1}`, val: bestArr.join(""),
+      cats: bestArr.map(d => mcCat[d]).join("+"),
+      hwc: bestArr.map(d => hwcCat[d]).join("+"),
+      pend: ["A","B","C"].filter((_, p) => posCounts[p][bestArr[p]] === 0).join(""),
+      isBridge: mergedTriplets.has(t.key)
+    };
+  });
+  main6.sort((a, b) => (b.isBridge ? 1 : 0) - (a.isBridge ? 1 : 0));
+  main6.forEach((c, i) => c.name = `COMBO-${i+1}`);
+
+  // 5. V2.4 Hybrid Direct 20
+  const seenAll = new Set([...seenPairs.AB, ...seenPairs.BC, ...seenPairs.AC]);
+  const direct20 = [], usedUnord = new Set(), dUse = Array(10).fill(0);
+  for (const p of pairList) {
+    if (!direct20.includes(p)) { direct20.push(p); usedUnord.add(p.split("").sort().join("")); dUse[Number(p[0])]++; dUse[Number(p[1])]++; }
+    const rev = p[1] + p[0];
+    if (!direct20.includes(rev) && (inAChart(Number(rev[0]), Number(rev[1])) || inCChart(Number(rev[0]), Number(rev[1])))) {
+      direct20.push(rev); dUse[Number(rev[0])]++; dUse[Number(rev[1])]++;
+    }
+  }
+  const top6Count = direct20.length;
+  const d24Cands = [];
+  for (let x=0; x<=9; x++) for (let y=0; y<=9; y++) {
+    if (x === y) continue;
+    const pr = `${x}${y}`, hA = inAChart(x, y), hC = inCChart(x, y);
+    let sc = Math.min(counts[x], 4)*1.2 + Math.min(counts[y], 4)*1.2 + (!seenAll.has(pr)?5:0);
+    if (sw.aChart && sw.cChart && hA && hC) sc += 8; else if ((sw.aChart && hA) || (sw.cChart && hC)) sc += 5;
+    if (boardsPendCnt[x]===1 || boardsPendCnt[x]===2) sc += 2.5;
+    if (boardsPendCnt[y]===1 || boardsPendCnt[y]===2) sc += 2.5;
+    if (mcCat[x]==="C" || mcCat[y]==="C") sc += 1.4;
+    d24Cands.push({ pr, sc, x, y });
+  }
+  d24Cands.sort((a, b) => b.sc - a.sc);
+  for (const c of d24Cands) {
+    if (direct20.length >= 20) break;
+    if (direct20.includes(c.pr)) continue;
+    const uk = c.pr.split("").sort().join("");
+    if (usedUnord.has(uk) || dUse[c.x] >= 5 || dUse[c.y] >= 5) continue;
+    direct20.push(c.pr); usedUnord.add(uk); dUse[c.x]++; dUse[c.y]++;
+  }
+  for (const c of d24Cands) {
+    if (direct20.length >= 20) break;
+    if (!direct20.includes(c.pr)) { direct20.push(c.pr); dUse[c.x]++; dUse[c.y]++; }
+  }
+  for (let d=0; d<=9; d++) {
+    if (dUse[d] === 0) {
+      const m = d24Cands.find(c => (c.x===d || c.y===d) && !direct20.includes(c.pr));
+      if (m) { const rep = direct20[19]; dUse[Number(rep[0])]--; dUse[Number(rep[1])]--; direct20[19] = m.pr; dUse[m.x]++; dUse[m.y]++; }
+    }
+  }
+
+  const vCnt = Array(10).fill(0);
+  main6.forEach(c => c.val.split("").forEach(ch => vCnt[Number(ch)]++));
+  const passFull = vCnt.every(x => x >= 1), passMax2 = vCnt.every(x => x <= 2);
+  const passNoDbl = main6.every(c => new Set(c.val.split("")).size === 3);
+  const passUniq = new Set(main6.map(c => c.val.split("").sort().join(""))).size === 6;
+
+  return {
+    date: targetDate, slot, mc1, mc2, sw: { ...sw },
+    win, counts, gap, boardsPendCnt, pending, mcLists, mcCat, hwcCat, jumpSrc,
+    d1Val: win.length ? win[0].val : "---", lastVal: win.length ? win[win.length-1].val : "---",
+    main6, pairs, doubles: dblMeta, singles: [s1, s2, s3], direct20, top6Count,
+    mergedTriplets: [...mergedTriplets],
+    verify: { vCnt, passFull, passMax2, passNoDbl, passUniq, allPass: passFull && passMax2 && passNoDbl && passUniq }
+  };
+}
+
+// ==================== RUN & LIVE FULL-SCREEN ANALYSIS ====================
+function runFormula(showOverlay) {
+  const req = requiredMcLen(currentSlot);
+  const mc1 = document.getElementById("mc1").value.trim();
+  const mc2 = document.getElementById("mc2").value.trim();
+  let bad = false;
+  if (mc1.length !== req) { document.getElementById("mc1Card").classList.add("mc-err"); bad = true; }
+  if (mc2.length !== req) { document.getElementById("mc2Card").classList.add("mc-err"); bad = true; }
+  if (bad) {
+    showToast(`⚠️ ${currentSlot}-க்கு 1.MC & 2.MC இரண்டிலும் சரியாக ${req} எண்கள் அவசியம்!`);
+    return;
+  }
+  const out = computeV24(currentSlot, currentDate, mc1, mc2, swState);
+  lastOutput = out;
+  renderFinalPoster(out);
+  renderAnalysisOverlay(out);
+  updatePendingAndWindowCards();
+  if (showOverlay) openAnalysisOverlay();
+  else document.getElementById("finalOutputSection").style.display = "block";
+}
+
+function renderAnalysisOverlay(o) {
+  document.getElementById("anTopTitle").textContent = `🟠 LIVE ANALYSIS • ${fmtDisplayDate(o.date)} • ${o.slot}`;
+  const hot = [], warm = [], cold = [], p3 = [], p2 = [];
+  for (let d=0; d<=9; d++) {
+    if (o.counts[d]>=4) hot.push(`${d}(${o.counts[d]}×)`);
+    else if (o.counts[d]>=2) warm.push(`${d}(${o.counts[d]}×)`);
+    else cold.push(`${d}(${o.counts[d]}×)`);
+    if (o.boardsPendCnt[d]===3) p3.push(d);
+    else if (o.boardsPendCnt[d]===2) p2.push(d);
+  }
+  document.getElementById("analysisBody").innerHTML = `
+    <div class="an-card">
+      <div class="an-head">01. 10-நாள் தனிமைத் தரவு (${o.slot} ONLY)</div>
+      <div class="an-line">சாளரம்: <b style="color:var(--cyan);">${o.win.length ? fmtDisplayDate(o.win[0].date) + " → " + fmtDisplayDate(o.win[o.win.length-1].date) : "-"}</b> (${o.win.length} நாட்கள்)</div>
+      <div class="an-line" style="font-family:monospace; color:#cbd5e1;">${o.win.map(w => w.val).join(" • ")}</div>
+      <div class="an-pills">
+        <span class="pill pill-orange">D1 Exit: ${o.d1Val}</span>
+        <span class="pill pill-cyan">நேற்றைய ${o.slot}: ${o.lastVal}</span>
+        ${o.jumpSrc ? `<span class="pill pill-green">Jump [J]: ${o.jumpSrc.val}</span>` : ""}
+      </div>
+    </div>
+    <div class="an-card">
+      <div class="an-head">02. HOT / WARM / COLD & BOARD PENDING</div>
+      <div class="an-pills">
+        <span class="pill pill-green">WARM: ${warm.join(" ") || "-"}</span>
+        <span class="pill pill-orange">HOT: ${hot.join(" ") || "-"}</span>
+        <span class="pill pill-red">COLD: ${cold.join(" ") || "-"}</span>
+      </div>
+      <div class="an-line" style="margin-top:7px;">A: <b style="color:var(--gold);">${o.pending[0].join(",")||"-"}</b> | B: <b style="color:var(--gold);">${o.pending[1].join(",")||"-"}</b> | C: <b style="color:var(--gold);">${o.pending[2].join(",")||"-"}</b></div>
+      <div class="an-pills">
+        ${p3.length ? `<span class="pill pill-red">3-Board Pend: ${p3.join(",")}</span>` : ""}
+        ${p2.length ? `<span class="pill pill-orange">2-Board Pend: ${p2.join(",")}</span>` : ""}
+      </div>
+    </div>
+    <div class="an-card">
+      <div class="an-head">03. MC பிரிப்பு (${o.mc1} / ${o.mc2})</div>
+      <div class="an-line"><b style="color:var(--cyan);">C (Common):</b> [${o.mcLists.C.join(", ")}] • <b style="color:var(--green);">U:</b> [${o.mcLists.U.join(", ")}] • <b style="color:var(--violet);">M:</b> [${o.mcLists.M.join(", ")}]</div>
+    </div>
+    <div class="an-card">
+      <div class="an-head">04. ANCHOR BRIDGE, DOUBLE 4 & HYBRID DIRECT 20</div>
+      <div class="an-line">${o.mergedTriplets.length ? `🔥 Pair-Merge 3D பாலம்: <b style="color:var(--gold);">${o.mergedTriplets.join(", ")}</b>` : `Strong Pair Anchor: AB ${o.pairs.AB.pair} • BC ${o.pairs.BC.pair} • AC ${o.pairs.AC.pair}`}</div>
+      <div class="an-line"><b>Double 4:</b> ${o.doubles.map(d => `<b style="color:#e879f9;">${d.val}</b>(${d.reason})`).join(" • ")}</div>
+      <div class="an-line"><b>Single:</b> <b style="color:var(--gold);">${o.singles.join(".")}</b></div>
+    </div>
+    <div class="an-card">
+      <div class="an-head">05. MAIN 6 & சுய-சரிபார்ப்பு (CORE LOCK)</div>
+      <div class="an-line" style="font-family:monospace;">
+        ${o.main6.map(c => `<div><b style="color:#fff;">${c.val}</b> <span style="color:var(--cyan);">[${c.cats}]</span> <span style="color:var(--green);">[${c.hwc}]</span> <span style="color:var(--gold);">P:${c.pend||"-"}</span> ${c.isBridge?'<span class="pill pill-gold" style="padding:1px 6px;font-size:9px;">BRIDGE</span>':''}</div>`).join("")}
+      </div>
+      <div class="an-pills">
+        <span class="pill ${o.verify.passFull?'pill-green':'pill-red'}">✓ 0–9 FULL</span>
+        <span class="pill ${o.verify.passMax2?'pill-green':'pill-red'}">✓ MAX 2</span>
+        <span class="pill ${o.verify.allPass?'pill-green':'pill-red'}">✓ ALL PASS</span>
+      </div>
+    </div>
+  `;
+}
+
+function openAnalysisOverlay() { document.getElementById("analysisOverlay").classList.add("show"); document.getElementById("analysisBody").scrollTop = 0; }
+function closeAnalysisShowFinal() {
+  document.getElementById("analysisOverlay").classList.remove("show");
+  document.getElementById("finalOutputSection").style.display = "block";
+  document.getElementById("finalOutputSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderFinalPoster(o) {
+  // Clean Date & Time ONLY (No Formula Lab branding!)
+  document.getElementById("pMeta").textContent = `${fmtDisplayDate(o.date)} • ${o.slot}`;
+  document.getElementById("pStrong").textContent = `STRONG: AB ${o.pairs.AB.pair} • BC ${o.pairs.BC.pair} • AC ${o.pairs.AC.pair}`;
+  document.getElementById("pMain6").innerHTML = o.main6.map(c => `<div class="poster-box-cell">${c.val}</div>`).join("");
+  document.getElementById("pDoubles").textContent = o.doubles.map(d => d.val).join(" ");
+  document.getElementById("pSingles").textContent = o.singles.join(".");
+  document.getElementById("pDirect20").innerHTML = o.direct20.map((p, i) => `<div class="poster-direct-cell ${i < o.top6Count ? 'top6' : ''}">${p}</div>`).join("");
+}
+
+function saveCurrentPrediction() {
+  if (!lastOutput) { showToast("⚠️ முதலில் கணக்கீடு (Run) இயக்கவும்!"); return; }
+  const idx = DB.predictions.findIndex(p => p.date === lastOutput.date && p.slot === lastOutput.slot);
+  const rec = {
+    id: `${lastOutput.date}_${lastOutput.slot}`, date: lastOutput.date, slot: lastOutput.slot,
+    mc1: lastOutput.mc1, mc2: lastOutput.mc2, main6: lastOutput.main6.map(c => c.val),
+    pairs: { AB: lastOutput.pairs.AB.pair, BC: lastOutput.pairs.BC.pair, AC: lastOutput.pairs.AC.pair },
+    doubles: lastOutput.doubles.map(d => d.val), singles: [...lastOutput.singles],
+    direct20: [...lastOutput.direct20], savedAt: new Date().toISOString()
+  };
+  if (idx >= 0) DB.predictions[idx] = rec; else DB.predictions.unshift(rec);
+  saveDB(); renderAudit(); renderResearch();
+  showToast(`💾 சேமிக்கப்பட்டது: ${fmtDisplayDate(rec.date)} • ${rec.slot}`);
+}
+
+function copyCurrentReport() {
+  if (!lastOutput) { showToast("⚠️ முதலில் கணக்கீடு இயக்கவும்!"); return; }
+  const o = lastOutput;
+  const txt = [
+    `${fmtDisplayDate(o.date)} • ${o.slot}`,
+    `STRONG: AB ${o.pairs.AB.pair} | BC ${o.pairs.BC.pair} | AC ${o.pairs.AC.pair}`,
+    `BOX: ${o.main6.map(c => c.val).join("  ")}`,
+    `DOUBLE: ${o.doubles.map(d => d.val).join(" ")} | SINGLE: ${o.singles.join(".")}`,
+    `ONLY DIRECT: ${o.direct20.slice(0,10).join(" ")} / ${o.direct20.slice(10).join(" ")}`
+  ].join("\n");
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("📋 நகலெடுக்கப்பட்டது!"));
+}
+
+function downloadPosterPNG() {
+  if (!lastOutput) return;
+  const o = lastOutput, c = document.createElement("canvas");
+  c.width = 900; c.height = 1040;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 900, 1040);
+  ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 14; ctx.strokeRect(7, 7, 886, 1026);
+  const grad = ctx.createLinearGradient(0, 0, 900, 140);
+  grad.addColorStop(0, "#1e3a8a"); grad.addColorStop(1, "#2563eb");
+  ctx.fillStyle = grad; ctx.fillRect(14, 14, 872, 130);
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 36px sans-serif"; ctx.textAlign = "center";
+  // Clean Date & Time ONLY — No Formula Lab branding!
+  ctx.fillText(`${fmtDisplayDate(o.date)}  •  ${o.slot}`, 450, 64);
+  ctx.fillStyle = "#fef08a"; ctx.font = "bold 31px sans-serif";
+  ctx.fillText(`STRONG: AB ${o.pairs.AB.pair}  •  BC ${o.pairs.BC.pair}  •  AC ${o.pairs.AC.pair}`, 450, 114);
+  ctx.fillStyle = "#1e40af"; ctx.fillRect(245, 172, 410, 56);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif"; ctx.fillText("Box Recommendation", 450, 210);
+  ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.strokeRect(46, 250, 808, 240);
+  ctx.beginPath(); ctx.moveTo(46, 370); ctx.lineTo(854, 370); ctx.moveTo(315, 250); ctx.lineTo(315, 490); ctx.moveTo(585, 250); ctx.lineTo(585, 490); ctx.stroke();
+  ctx.fillStyle = "#020617"; ctx.font = "900 66px sans-serif";
+  o.main6.forEach((item, i) => ctx.fillText(item.val, 180 + (i%3)*270, 333 + Math.floor(i/3)*120));
+  ctx.strokeRect(46, 520, 470, 160); ctx.fillStyle = "#1e40af"; ctx.fillRect(46, 520, 470, 52);
+  ctx.fillStyle = "#fff"; ctx.font = "italic bold 28px sans-serif"; ctx.fillText("Double", 281, 556);
+  ctx.fillStyle = "#020617"; ctx.font = "900 48px sans-serif"; ctx.fillText(o.doubles.map(d=>d.val).join("  "), 281, 642);
+  ctx.strokeRect(544, 520, 310, 160); ctx.fillStyle = "#1e40af"; ctx.fillRect(544, 520, 310, 52);
+  ctx.fillStyle = "#fff"; ctx.font = "italic bold 28px sans-serif"; ctx.fillText("Single", 699, 556);
+  ctx.fillStyle = "#020617"; ctx.font = "900 50px sans-serif"; ctx.fillText(o.singles.join("."), 699, 642);
+  ctx.fillStyle = "#1e40af"; ctx.fillRect(46, 708, 808, 44);
+  ctx.fillStyle = "#fff"; ctx.font = "italic bold 26px sans-serif"; ctx.fillText("AB     AC     BC", 450, 739);
+  ctx.fillStyle = "#2563eb"; ctx.fillRect(330, 766, 240, 40);
+  ctx.fillStyle = "#fff"; ctx.font = "bold 24px sans-serif"; ctx.fillText("Only direct", 450, 795);
+  ctx.strokeRect(46, 822, 808, 168); ctx.beginPath(); ctx.moveTo(46, 906); ctx.lineTo(854, 906); ctx.stroke();
+  ctx.font = "900 32px sans-serif";
+  o.direct20.forEach((pr, i) => {
+    const col = i % 10, row = Math.floor(i / 10), x = 46 + col * 80.8;
+    if (i < o.top6Count) { ctx.fillStyle = "#eff6ff"; ctx.fillRect(x+2, 824+row*84, 77, 80); }
+    ctx.fillStyle = i < o.top6Count ? "#1e3a8a" : "#020617";
+    ctx.fillText(pr, x + 40.4, 876 + row * 84);
+  });
+  const a = document.createElement("a"); a.download = `Sheet_${o.date}_${o.slot}.png`; a.href = c.toDataURL("image/png"); a.click();
+  showToast("🖼️ போஸ்டர் PNG சேமிக்கப்பட்டது!");
+}
+
+// ==================== TAB 2: RECORDS / RESULT ====================
+function syncResultFormToAuto() {
+  const nxt = computeNextAutoTarget();
+  document.getElementById("resDate").value = nxt.date;
+  document.getElementById("resSlot").value = nxt.slot;
+  document.getElementById("resAutoBadge").textContent = `${nxt.slot} (AUTO)`;
+  const ni = SLOTS.indexOf(nxt.slot);
+  document.getElementById("btnSaveResult").textContent = `✓ சேமி & ${ni < 3 ? SLOTS[ni+1] : "அடுத்த நாள் 1PM"}-க்கு மாறு`;
+}
+function digitAdvance(el, nextId) { el.value = el.value.replace(/\D/g, "").slice(0, 1); if (el.value && nextId) document.getElementById(nextId).focus(); }
+function digitBack(e, el, prevId) { if (e.key === "Backspace" && !el.value && prevId) document.getElementById(prevId).focus(); }
+
+function saveResultAndRotate() {
+  const dt = document.getElementById("resDate").value, sl = document.getElementById("resSlot").value;
+  const val = document.getElementById("rd1").value + document.getElementById("rd2").value + document.getElementById("rd3").value;
+  if (!dt || val.length !== 3) { showToast("⚠️ 3 இலக்க ரிசல்ட்டை உள்ளிடவும்!"); return; }
+  if (!DB.results[dt]) DB.results[dt] = {};
+  DB.results[dt][sl] = val;
+  saveDB();
+  ["rd1","rd2","rd3"].forEach(id => document.getElementById(id).value = "");
+  const pred = DB.predictions.find(p => p.date === dt && p.slot === sl);
+  manualOverride = false;
+  lastOutput = null;
+  document.getElementById("finalOutputSection").style.display = "none";
+  syncAutoTarget(true); // Clears old MC, updates 5/6 digit lock, rotates slot, updates Board Pending & 10-Day Data!
+  renderResultsList(); renderAudit(); renderResearch();
+  if (pred && DB.prefs.notif) showF2BotForensicPopup(pred, val);
+  else showToast(`✅ ${fmtDisplayDate(dt)} ${sl}: ${val} → அடுத்து ${currentSlot} தயார்!`);
+}
+
+function toggleExpandAllDays() { expandAllDays = !expandAllDays; renderResultsList(); }
+
+function setRecordSlotFilter(f, btn) {
+  recordSlotFilter = f;
+  document.querySelectorAll("#recSlotFilterRow .filter-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderResultsList();
+}
+
+function renderResultsList() {
+  const q = (document.getElementById("recordSearch").value || "").trim().toLowerCase();
+  const dates = Object.keys(DB.results).sort().reverse().filter(dt => !q || fmtDisplayDate(dt).includes(q) || dt.includes(q));
+  const box = document.getElementById("savedResultsList");
+  if (!dates.length) { box.innerHTML = `<div class="ncard" style="text-align:center;color:var(--muted);font-size:12px;">பதிவுகள் இல்லை</div>`; return; }
+
+  // Slot-specific isolated view (1PM ONLY / 3PM ONLY / 6PM ONLY / 8PM ONLY)
+  if (recordSlotFilter !== "ALL") {
+    const sl = recordSlotFilter;
+    const rows = dates.filter(dt => DB.results[dt] && DB.results[dt][sl] && DB.results[dt][sl].length === 3);
+    if (!rows.length) { box.innerHTML = `<div class="ncard" style="text-align:center;color:var(--muted);font-size:12px;">${sl} பதிவுகள் இல்லை</div>`; return; }
+    box.innerHTML = `<div class="ncard" style="padding:10px;">` +
+      `<div class="sec-hdr" style="color:var(--cyan);"><span>⏱️ ${sl} தனிமைப் பதிவுகள் (கடைசி 10 நாட்கள் = 10D)</span><span class="pill pill-cyan">${rows.length}</span></div>` +
+      rows.map((dt, idx) => `
+        <div class="rec-row">
+          <span class="rec-slot-pill" style="min-width:82px;">${fmtDisplayDate(dt).slice(0,5)}</span>
+          <div class="rec-mid">
+            <span style="color:${SLOT_CROWN[sl]}; font-size:15px;">👑</span>
+            <span class="rec-num">${DB.results[dt][sl]}</span>
+            ${idx < 10 ? `<span class="pill pill-green" style="padding:1px 6px;font-size:9px;">10D</span>` : ""}
+          </div>
+          <div class="rec-acts">
+            <button class="icon-act" style="color:var(--cyan);" onclick="openEditModal('${dt}','${sl}')">✏️</button>
+            <button class="icon-act" style="color:var(--red);" onclick="deleteResult('${dt}','${sl}')">🗑️</button>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    return;
+  }
+
+  // Default: Collapsible Date Accordion Cards
+  box.innerHTML = dates.map((dt, idx) => {
+    const obj = DB.results[dt] || {};
+    const cnt = SLOTS.filter(s => obj[s] && obj[s].length === 3).length;
+    const isOpen = expandAllDays || idx === 0;
+    return `
+      <div class="acc-day-card ${isOpen ? 'open' : ''}" id="acc-${dt}">
+        <div class="acc-day-head" onclick="document.getElementById('acc-${dt}').classList.toggle('open')">
+          <div class="acc-day-title"><span>📅</span><span>${fmtDisplayDate(dt)}</span></div>
+          <div class="acc-day-right"><span>${cnt} Records</span><span>▾</span></div>
+        </div>
+        <div class="acc-day-body">
+          ${SLOTS.map(sl => {
+            const v = obj[sl] || "---";
+            return `
+              <div class="rec-row">
+                <span class="rec-slot-pill">${sl}</span>
+                <div class="rec-mid"><span style="color:${SLOT_CROWN[sl]}; font-size:15px;">👑</span><span class="rec-num">${v}</span></div>
+                <div class="rec-acts">
+                  <button class="icon-act" style="color:var(--cyan);" onclick="openEditModal('${dt}','${sl}')">✏️</button>
+                  ${obj[sl] ? `<button class="icon-act" style="color:var(--red);" onclick="deleteResult('${dt}','${sl}')">🗑️</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openEditModal(dt, sl) {
+  editTarget = { dt, sl };
+  document.getElementById("editModalMeta").textContent = `${fmtDisplayDate(dt)} • ${sl}`;
+  document.getElementById("editValInput").value = (DB.results[dt] && DB.results[dt][sl]) || "";
+  document.getElementById("editModalBackdrop").classList.add("show");
+  setTimeout(() => document.getElementById("editValInput").focus(), 80);
+}
+function closeEditModal() { document.getElementById("editModalBackdrop").classList.remove("show"); editTarget = null; }
+function confirmEditResult() {
+  if (!editTarget) return;
+  const v = document.getElementById("editValInput").value.replace(/\D/g, "");
+  if (v.length !== 3) { showToast("⚠️ 3 இலக்க எண் உள்ளிடவும்!"); return; }
+  if (!DB.results[editTarget.dt]) DB.results[editTarget.dt] = {};
+  DB.results[editTarget.dt][editTarget.sl] = v;
+  saveDB(); closeEditModal(); syncAutoTarget(false); renderResultsList(); renderAudit(); renderResearch();
+  showToast(`✏️ திருத்தப்பட்டது: ${editTarget.sl} → ${v}`);
+}
+function deleteResult(dt, sl) {
+  if (!confirm(`${fmtDisplayDate(dt)} • ${sl} ரிசல்ட்டை நீக்கவா?`)) return;
+  if (DB.results[dt]) { delete DB.results[dt][sl]; if (!Object.keys(DB.results[dt]).length) delete DB.results[dt]; }
+  saveDB(); syncAutoTarget(false); renderResultsList(); renderAudit(); renderResearch();
+  showToast("🗑️ ரிசல்ட் நீக்கப்பட்டது");
+}
+function exportRecordsCSV() {
+  const rows = ["Date,1PM,3PM,6PM,8PM"];
+  Object.keys(DB.results).sort().forEach(dt => { const o = DB.results[dt] || {}; rows.push(`${dt},${o["1PM"]||""},${o["3PM"]||""},${o["6PM"]||""},${o["8PM"]||""}`); });
+  const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `FormulaLab_Records_${currentDate}.csv`; a.click();
+  showToast("📥 CSV கோப்பு பதிவிறக்கப்பட்டது!");
+}
+function clearOldRecords() {
+  const dates = Object.keys(DB.results).sort();
+  if (dates.length <= 14) { showToast("ℹ️ கடைசி 14 நாட்கள் பாதுகாப்பாக வைக்கப்பட்டுள்ளன"); return; }
+  if (!confirm("கடைசி 14 நாட்களுக்கு முந்தைய பழைய பதிவுகளை மட்டும் நீக்கவா?")) return;
+  const keep = new Set(dates.slice(-14));
+  dates.forEach(d => { if (!keep.has(d)) delete DB.results[d]; });
+  saveDB(); renderResultsList(); showToast("🗑️ பழைய பதிவுகள் நீக்கப்பட்டன");
+}
+
+// ==================== EVALUATION & F2 BOT POPUP ====================
+function evaluatePrediction(pred, res) {
+  if (!res || res.length !== 3) return null;
+  const matchCnt = (c, r) => {
+    const pool = r.split(""); let m = 0;
+    for (const ch of c) { const i = pool.indexOf(ch); if (i >= 0) { pool.splice(i, 1); m++; } }
+    return m;
+  };
+  const rSort = res.split("").sort().join("");
+  const is3D = pred.main6.some(c => c.split("").sort().join("") === rSort);
+  const justMisses = [];
+  pred.main6.forEach(c => {
+    if (matchCnt(c, res) === 2 && !is3D) {
+      justMisses.push({ combo: c, spoiler: c.split("").find(ch => !res.includes(ch)) || "-", missing: res.split("").find(ch => !c.includes(ch)) || "-" });
+    }
+  });
+  const is23 = !is3D && justMisses.length > 0;
+  const actP = { AB: res[0]+res[1], BC: res[1]+res[2], AC: res[0]+res[2] };
+  const pairHits = ["AB","BC","AC"].filter(b => pred.pairs[b] === actP[b]).map(b => `${b}:${actP[b]}`);
+  const d20Hits = ["AB","BC","AC"].filter(b => (pred.direct20 || []).includes(actP[b])).map(b => `${b}:${actP[b]}`);
+  const dblRoots = pred.doubles.slice(0, 3).filter(x => res.includes(x[0]));
+  const exactDbl = pred.doubles.filter(x => res.split(x[0]).length - 1 >= 2);
+  const sglHits = pred.singles.slice(0, 2).filter(s => res.includes(String(s)));
+  const st = getWindowStats(pred.slot, pred.date);
+  const pendBoards = ["A","B","C"].filter((_, i) => st.posCounts[i][Number(res[i])] === 0);
+  return { is3D, is23, justMisses, pairHits, d20Hits, dblRoots, exactDbl, sglHits, pendBoards };
+}
+
+function showF2BotForensicPopup(pred, res) {
+  const ev = evaluatePrediction(pred, res);
+  const badges = [];
+  if (ev.is3D) badges.push(`<span class="pill pill-green">🏆 3D BOX HIT!</span>`);
+  else if (ev.is23) badges.push(`<span class="pill pill-orange">🟠 2/3 Just-Miss</span>`);
+  else badges.push(`<span class="pill pill-red">❌ 3D Miss</span>`);
+  if (ev.exactDbl.length) badges.push(`<span class="pill pill-violet">🎯 EXACT DBL: ${ev.exactDbl.join(",")}</span>`);
+  else if (ev.dblRoots.length) badges.push(`<span class="pill pill-violet">🟣 Dbl Root: ${ev.dblRoots.join(",")}</span>`);
+  if (ev.pairHits.length) badges.push(`<span class="pill pill-cyan">🔵 ${ev.pairHits.join(",")}</span>`);
+  if (ev.d20Hits.length) badges.push(`<span class="pill pill-cyan">D20: ${ev.d20Hits.join(",")}</span>`);
+  if (ev.sglHits.length) badges.push(`<span class="pill pill-gold">⭐ Single: ${ev.sglHits.join(",")}</span>`);
+
+  const diag = ev.is3D ? `🎉 <b>சிறப்பு வெற்றி!</b> V2.4 PRO துல்லியமாக 3D Box-ஐப் பிடித்துள்ளது.`
+    : ev.justMisses.length ? `🔍 <b>ஜஸ்ட்-மிஸ்:</b> <b>${ev.justMisses[0].combo}</b> செட்டில் Spoiler <b>${ev.justMisses[0].spoiler}</b> புகுந்து <b>${ev.justMisses[0].missing}</b> நழுவியது.`
+    : hasDouble(res) ? `🔍 <b>Double ரிசல்ட் (${res}):</b> ${ev.exactDbl.length ? "DOUBLE பிரிவு Exact Hit!" : "Repeat Double கண்காணிப்பில் பதிவு செய்யப்பட்டது."}`
+    : `⚠️ இந்த ஸ்லாட்டில் 3D எண்கள் பிரிந்துவிட்டன — ஆடிட்டில் பதிவு செய்யப்பட்டுள்ளது.`;
+
+  document.getElementById("botModalContent").innerHTML = `
+    <div style="font-size:13px;font-weight:900;color:var(--cyan);margin-bottom:6px;">${fmtDisplayDate(pred.date)} • ${pred.slot} → <span style="font-size:18px;color:#fff;">${res}</span></div>
+    <div class="an-pills" style="margin-bottom:10px;">${badges.join("")}</div>
+    <div style="background:#040a1a;border:1px solid rgba(255,159,28,0.35);border-radius:11px;padding:9px;">${diag}</div>
+    <div style="margin-top:8px;font-size:11.5px;color:#69f0ae;font-weight:800;">⚡ அடுத்த ஸ்லாட் தயார்: ${fmtDisplayDate(currentDate)} • ${currentSlot} (${requiredMcLen(currentSlot)} எண் MC)</div>
+  `;
+  const modal = document.getElementById("botModalBackdrop"), fill = document.getElementById("botTimerFill");
+  modal.classList.add("show");
+  let left = 100; fill.style.width = "100%";
+  clearInterval(botTimerInterval);
+  botTimerInterval = setInterval(() => { left -= 1.4; fill.style.width = Math.max(0, left) + "%"; if (left <= 0) closeBotModal(); }, 100);
+}
+function closeBotModal() { clearInterval(botTimerInterval); document.getElementById("botModalBackdrop").classList.remove("show"); }
+
+// ==================== TAB 3: AUDIT ====================
+function setAuditFilter(f, btn) {
+  auditFilter = f;
+  document.querySelectorAll("#auditFilterRow .filter-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderAudit();
+}
+
+function renderAudit() {
+  let c3d = 0, c23 = 0, cDbl = 0, cPair = 0, cSgl = 0, scored = 0, consecMiss = 0, dblStreak = 0;
+  const slotStats = { "1PM":[0,0], "3PM":[0,0], "6PM":[0,0], "8PM":[0,0] };
+  const recentSpoilers = [];
+  const ordered = [...DB.predictions].sort((a,b) => (a.date + SLOTS.indexOf(a.slot)).localeCompare(b.date + SLOTS.indexOf(b.slot)));
+
+  ordered.forEach(p => {
+    const res = DB.results[p.date] && DB.results[p.date][p.slot];
+    if (!res || res.length !== 3) return;
+    const ev = evaluatePrediction(p, res);
+    scored++; slotStats[p.slot][1]++;
+    if (ev.is3D) c3d++; if (ev.is23) c23++;
+    if (ev.dblRoots.length || ev.exactDbl.length) { cDbl++; dblStreak++; } else dblStreak = 0;
+    if (ev.pairHits.length || ev.d20Hits.length) cPair++;
+    if (ev.sglHits.length) cSgl++;
+    const anyHit = ev.is3D || ev.is23 || ev.pairHits.length || ev.d20Hits.length || ev.dblRoots.length || ev.sglHits.length;
+    if (anyHit) { slotStats[p.slot][0]++; consecMiss = 0; } else consecMiss++;
+    if (ev.justMisses.length) recentSpoilers.push(`${fmtDisplayDate(p.date).slice(0,5)} ${p.slot}(${res}): Sp ${ev.justMisses[0].spoiler}`);
+  });
+
+  document.getElementById("k3d").textContent = c3d;
+  document.getElementById("k23").textContent = c23;
+  document.getElementById("kDbl").textContent = cDbl;
+  document.getElementById("kSgl").textContent = cSgl;
+  document.getElementById("kPair").textContent = cPair;
+  document.getElementById("auditTotalSlots").textContent = scored;
+
+  const parts = [
+    { lbl: "3D Box", val: c3d, color: "#38bdf8" }, { lbl: "2/3 Miss", val: c23, color: "#00e5ff" },
+    { lbl: "Double", val: cDbl, color: "#00e676" }, { lbl: "Single", val: cSgl, color: "#c084fc" },
+    { lbl: "Pair/D20", val: cPair, color: "#facc15" }
+  ];
+  const sum = parts.reduce((a, p) => a + p.val, 0);
+  const r = 42, circ = 2 * Math.PI * r;
+  let offset = 0;
+  const svgSegs = sum === 0
+    ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#1e293b" stroke-width="18"/>
+       <circle cx="60" cy="60" r="${r}" fill="none" stroke="#00e5ff" stroke-width="18" stroke-dasharray="${circ*0.28} ${circ}" stroke-dashoffset="0"/>
+       <circle cx="60" cy="60" r="${r}" fill="none" stroke="#00e676" stroke-width="18" stroke-dasharray="${circ*0.26} ${circ}" stroke-dashoffset="${-circ*0.28}"/>
+       <circle cx="60" cy="60" r="${r}" fill="none" stroke="#c084fc" stroke-width="18" stroke-dasharray="${circ*0.22} ${circ}" stroke-dashoffset="${-circ*0.54}"/>
+       <circle cx="60" cy="60" r="${r}" fill="none" stroke="#facc15" stroke-width="18" stroke-dasharray="${circ*0.24} ${circ}" stroke-dashoffset="${-circ*0.76}"/>`
+    : parts.map(p => {
+        const len = (p.val / sum) * circ;
+        const el = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${p.color}" stroke-width="18" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"/>`;
+        offset += len; return el;
+      }).join("");
+  document.getElementById("auditDonutSvg").innerHTML = svgSegs + `<circle cx="60" cy="60" r="26" fill="#060f24"/><text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">${sum}</text>`;
+  document.getElementById("auditDonutLegend").innerHTML = parts.map(p => {
+    const pct = sum ? Math.round((p.val / sum) * 100) : 0;
+    return `<div class="leg-row"><span class="leg-left"><span class="leg-dot" style="background:${p.color};"></span><span>${p.lbl}</span></span><span style="color:${p.color};">${p.val} (${pct}%)</span></div>`;
+  }).join("");
+
+  const rr = 26, rcirc = 2 * Math.PI * rr;
+  document.getElementById("slotHealthRings").innerHTML = SLOTS.map(sl => {
+    const [h, tot] = slotStats[sl]; const pct = tot ? Math.round((h / tot) * 100) : 0;
+    return `<div class="ring-item"><svg viewBox="0 0 68 68" width="66" height="66"><circle cx="34" cy="34" r="${rr}" fill="rgba(4,12,28,0.85)" stroke="#1e293b" stroke-width="6"/><circle cx="34" cy="34" r="${rr}" fill="none" stroke="${SLOT_CROWN[sl]}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pct/100)*rcirc} ${rcirc}" transform="rotate(-90 34 34)"/><text x="34" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="800">${sl}</text><text x="34" y="45" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${pct}%</text></svg></div>`;
+  }).join("");
+
+  const pill = document.getElementById("lossAlertPill"), card = document.getElementById("deepAuditCard");
+  if (consecMiss >= 3) { pill.className = "pill pill-red"; pill.textContent = `⚠️ ${consecMiss} தொடர் தோல்வி`; card.className = "ncard ncard-red"; }
+  else { pill.className = "pill pill-green"; pill.textContent = "Normal"; card.className = "ncard ncard-gold"; }
+  document.getElementById("deepAuditBody").innerHTML = scored === 0
+    ? `கணிப்புகளை <b>💾 பதிவில் சேமி</b> கொடுத்து ரிசல்ட் பதிந்தவுடன் Donut Chart, Slot Health Rings & F2 Bot ஆழப் பகுப்பாய்வு தானாக நிரம்பும்.`
+    : `• <b>Double தொடர்ச்சி:</b> <span style="color:#69f0ae;font-weight:900;">${dblStreak} ஸ்லாட்</span> (${cDbl}/${scored})<br>• <b>கடைசி Spoilers:</b> ${recentSpoilers.slice(-2).join(" | ") || "இல்லை"}`;
+
+  const filtered = DB.predictions.filter(p => auditFilter === "ALL" || p.slot === auditFilter);
+  document.getElementById("auditLogsList").innerHTML = !filtered.length
+    ? `<div style="text-align:center;font-size:12px;color:var(--muted);padding:12px;">கணிப்புப் பதிவுகள் இன்னும் இல்லை</div>`
+    : filtered.map(p => {
+        const res = DB.results[p.date] && DB.results[p.date][p.slot];
+        const ev = res ? evaluatePrediction(p, res) : null;
+        const tags = [];
+        if (!ev) tags.push(`<span class="pill pill-cyan">⏳ நிலுவை</span>`);
+        else {
+          if (ev.is3D) tags.push(`<span class="pill pill-green">🏆 3D</span>`);
+          else if (ev.is23) tags.push(`<span class="pill pill-orange">2/3</span>`);
+          if (ev.exactDbl.length) tags.push(`<span class="pill pill-violet">🎯${ev.exactDbl.join(",")}</span>`);
+          else if (ev.dblRoots.length) tags.push(`<span class="pill pill-violet">D:${ev.dblRoots.map(x=>x[0]).join(",")}</span>`);
+          if (ev.pairHits.length) tags.push(`<span class="pill pill-cyan">${ev.pairHits.join(",")}</span>`);
+          if (ev.sglHits.length) tags.push(`<span class="pill pill-gold">S:${ev.sglHits.join(",")}</span>`);
+          if (!tags.length) tags.push(`<span class="pill pill-red">Miss</span>`);
+        }
+        return `<div class="log-item"><div><div style="font-weight:900;">${fmtDisplayDate(p.date)} • ${p.slot} ${res?`<span style="color:var(--green);">→ ${res}</span>`:""}</div><div style="font-size:10.5px;color:var(--muted);">${p.main6.join(" ")}</div><div class="log-badges">${tags.join("")}</div></div><button class="icon-act" onclick="deletePrediction('${p.id}')">🗑️</button></div>`;
+      }).join("");
+}
+
+function deletePrediction(id) {
+  if (!confirm("இந்தக் கணிப்புப் பதிவை நீக்கவா?")) return;
+  DB.predictions = DB.predictions.filter(p => p.id !== id);
+  saveDB(); renderAudit(); renderResearch(); showToast("🗑️ பதிவு நீக்கப்பட்டது");
+}
+
+// ==================== TAB 4: RESEARCH (TOP F2 BOT + 5 PANES) ====================
+function switchResPane(name, btn) {
+  document.querySelectorAll(".res-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll("#resSubNav .res-sub-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("pane-" + name).classList.add("active");
+  if (btn) btn.classList.add("active");
+}
+
+function renderResearch() {
+  const elapsed = daysBetween(DB.weekStart, currentDate);
+  if (elapsed >= 7) { DB.weekStart = currentDate; saveDB(); showToast("↻ 7-நாள் சுழற்சி புதுப்பிக்கப்பட்டது!"); }
+  const dayNum = Math.max(1, Math.min(7, daysBetween(DB.weekStart, currentDate) + 1));
+  document.getElementById("weeklyCycleBadge").textContent = `நாள் ${dayNum} / 7 ↻`;
+
+  const weekPreds = DB.predictions.filter(p => p.date >= DB.weekStart);
+  let w3d = 0, w23 = 0, wDbl = 0, wPair = 0, wSgl = 0, wScored = 0;
+  const rows = [];
+  weekPreds.forEach(p => {
+    const res = DB.results[p.date] && DB.results[p.date][p.slot];
+    if (!res || res.length !== 3) return;
+    wScored++;
+    const ev = evaluatePrediction(p, res);
+    if (ev.is3D) w3d++; if (ev.is23) w23++;
+    if (ev.dblRoots.length || ev.exactDbl.length) wDbl++;
+    if (ev.pairHits.length || ev.d20Hits.length) wPair++;
+    if (ev.sglHits.length) wSgl++;
+    const b = [];
+    if (ev.is3D) b.push(`<span class="pill pill-green">3D</span>`);
+    if (ev.is23) b.push(`<span class="pill pill-orange">2/3</span>`);
+    if (ev.exactDbl.length) b.push(`<span class="pill pill-violet">🎯${ev.exactDbl.join(",")}</span>`);
+    else if (ev.dblRoots.length) b.push(`<span class="pill pill-violet">D:${ev.dblRoots.map(x=>x[0]).join(",")}</span>`);
+    if (ev.pairHits.length) b.push(`<span class="pill pill-cyan">${ev.pairHits.join(",")}</span>`);
+    if (ev.sglHits.length) b.push(`<span class="pill pill-gold">S:${ev.sglHits.join(",")}</span>`);
+    if (b.length) rows.push(`<div class="log-item"><b>${fmtDisplayDate(p.date).slice(0,5)} • ${p.slot} • ${res}</b><div class="log-badges" style="margin:0;">${b.join("")}</div></div>`);
+  });
+
+  document.getElementById("w3d").textContent = w3d;
+  document.getElementById("w23").textContent = w23;
+  document.getElementById("wDbl").textContent = wDbl;
+  document.getElementById("wPair").textContent = wPair;
+  document.getElementById("wSgl").textContent = wSgl;
+  document.getElementById("weeklyWinLog").innerHTML = rows.length ? rows.join("") : `<div style="text-align:center;font-size:12px;color:var(--muted);padding:10px;">இந்த வார வெற்றிப் பதிவுகள் இன்னும் இல்லை</div>`;
+
+  // Top Permanent F2 Bot Research Advisor
+  let advisorAdvice = "";
+  if (wScored === 0) {
+    advisorAdvice = `<b>F2 BOT ஆராய்ச்சியாளர் (நாள் ${dayNum}/7):</b> அசல் V2.4 Core பாதுகாப்பாகப் பூட்டப்பட்டுள்ளது. கணிப்புகள் & ரிசல்ட்கள் சேரத் தொடங்கியதும் வாராந்திரத் திறன் & Patch பரிந்துரை இங்கே தானாகத் தெரியும்.`;
+  } else {
+    const patchHint = (w23 >= 3 && w3d === 0)
+      ? `💡 <b>Patch பரிந்துரை:</b> 2/3 அதிகம் உள்ளது — Patch Studio-வில் Bridge எடையை <b>+32</b> ஆக்கிச் சோதிக்கலாம்.`
+      : (wDbl / wScored < 0.5 ? `💡 <b>Patch பரிந்துரை:</b> Repeat Double எடையை <b>+8</b> ஆக்கலாம்.` : `✅ V2.4 Core சமநிலையில் சிறப்பாக இயங்குகிறது!`);
+    advisorAdvice = `<b>F2 BOT வாராந்திரப் பார்வை (நாள் ${dayNum}/7 • ${wScored} ஸ்லாட்):</b> 3D: <b>${w3d}</b> | 2/3: <b>${w23}</b> | Dbl: <b>${wDbl}</b> | Pair: <b>${wPair}</b> | Sgl: <b>${wSgl}</b><br>${patchHint}`;
+  }
+  document.getElementById("researchBotTopText").innerHTML = advisorAdvice;
+  document.getElementById("weeklyAdvisorText").innerHTML = advisorAdvice;
+
+  document.getElementById("aChartBox").innerHTML = `<h4>A-CHART (60%)</h4>` + Object.entries(A_CHART).map(([k,a])=>`<div><b style="color:var(--gold);">${k}:</b> ${a.join(" ")}</div>`).join("");
+  document.getElementById("cChartBox").innerHTML = `<h4>C-CHART (54%)</h4>` + Object.entries(C_CHART).map(([k,a])=>`<div><b style="color:var(--green);">${k}:</b> ${a.join(" ")}</div>`).join("");
+}
+
+function manualResetWeek() {
+  if (!confirm("வாராந்திரப் பட்டியலைப் புதிதாகத் தொடங்கவா?")) return;
+  DB.weekStart = currentDate; saveDB(); renderResearch(); showToast("↻ புதிய வாரம் தொடங்கியது!");
+}
+function exportWeeklySummary() {
+  const txt = `வாராந்திர சுருக்கம் (${fmtDisplayDate(DB.weekStart)})\n3D:${document.getElementById("w3d").textContent} | 2/3:${document.getElementById("w23").textContent} | Double:${document.getElementById("wDbl").textContent} | Pair:${document.getElementById("wPair").textContent} | Single:${document.getElementById("wSgl").textContent}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("📋 வாராந்திர சுருக்கம் நகலெடுக்கப்பட்டது!"));
+}
+
+// ==================== PATCH STUDIO & SETTINGS ====================
+function renderSettingsAndPatch() {
+  const cfg = getEffectiveConfig();
+  document.getElementById("cfgRepeatBonus").value = cfg.repeatBonus;
+  document.getElementById("cfgWarmBonus").value = cfg.warmBonus;
+  document.getElementById("cfgBridgeBonus").value = cfg.bridgeBonus;
+  document.getElementById("valRepW").textContent = `+${cfg.repeatBonus}`;
+  document.getElementById("valWarmW").textContent = `+${cfg.warmBonus}`;
+  document.getElementById("valBridgeW").textContent = `+${cfg.bridgeBonus}`;
+  document.getElementById("pPrevRep").textContent = `+${cfg.repeatBonus}`;
+  document.getElementById("pPrevWarm").textContent = `+${cfg.warmBonus}`;
+  document.getElementById("pPrevBridge").textContent = `+${cfg.bridgeBonus}`;
+
+  const pTxt = `${DB.patches.length} PATCHES`;
+  document.getElementById("patchCountBadge1").textContent = pTxt;
+  document.getElementById("patchCountBadge2").textContent = pTxt;
+  document.getElementById("activePatchesList").innerHTML = DB.patches.length
+    ? DB.patches.map((p, i) => `<div class="log-item" style="padding:6px 4px;"><span style="color:#e9d5ff;font-weight:800;">🧩 ${p.name || ("Patch-"+(i+1))}</span><button class="icon-act" onclick="removePatch(${i})">🗑️</button></div>`).join("")
+    : `<div style="font-size:11px;color:var(--muted);">அசல் V2.4 Core செயலில் உள்ளது</div>`;
+
+  document.body.classList.toggle("light-theme", !DB.prefs.dark);
+  document.getElementById("swTheme").classList.toggle("on", DB.prefs.dark);
+  document.getElementById("swNotif").classList.toggle("on", DB.prefs.notif);
+  document.getElementById("swOffline").classList.toggle("on", DB.prefs.offline);
+  document.getElementById("langSelect").value = DB.prefs.lang || "ta";
+  applyLanguage();
+
+  document.getElementById("fbUrl").value = DB.cloudUrl || "";
+  const isCloud = Boolean(DB.cloudUrl) && !DB.prefs.offline;
+  document.getElementById("cloudPill").textContent = isCloud ? "HYBRID LIVE" : "OFFLINE";
+  document.getElementById("cloudPill").className = isCloud ? "pill pill-cyan" : "pill pill-green";
+  document.getElementById("syncStatusSub").innerHTML = isCloud
+    ? `<span class="live-dot" style="background:var(--cyan);"></span>Hybrid Cloud • 10-Day`
+    : `<span class="live-dot"></span>Offline-First • 10-Day`;
+}
+
+function updateRuleCfg() {
+  DB.coreConfig.repeatBonus = Number(document.getElementById("cfgRepeatBonus").value);
+  DB.coreConfig.warmBonus = Number(document.getElementById("cfgWarmBonus").value);
+  DB.coreConfig.bridgeBonus = Number(document.getElementById("cfgBridgeBonus").value);
+  saveDB(); renderSettingsAndPatch();
+}
+function restoreOriginalCore() {
+  if (!confirm("அசல் V2.4 Core-க்குத் திரும்பவா? (ரிசல்ட் டேட்டா பாதுகாப்பாக இருக்கும்)")) return;
+  DB.coreConfig = { ...CORE_DEFAULTS }; DB.patches = [];
+  saveDB(); renderSettingsAndPatch(); showToast("🔒 அசல் V2.4 Core மீட்டமைக்கப்பட்டது!");
+}
+function attachPatchCode() {
+  const raw = document.getElementById("patchInput").value.trim();
+  if (!raw) { showToast("⚠️ JSON Patch உள்ளிடவும்!"); return; }
+  try {
+    const obj = JSON.parse(raw); if (typeof obj !== "object" || Array.isArray(obj)) throw new Error();
+    DB.patches.push({ name: obj.name || `Patch-${DB.patches.length+1}`, ...obj });
+    document.getElementById("patchInput").value = "";
+    saveDB(); renderSettingsAndPatch(); showToast("🧩 Patch இணைக்கப்பட்டது!");
+  } catch(e) { showToast("❌ தவறான JSON வடிவம்!"); }
+}
+function removePatch(i) { DB.patches.splice(i, 1); saveDB(); renderSettingsAndPatch(); showToast("🗑️ Patch நீக்கப்பட்டது"); }
+function clearAllPatches() { DB.patches = []; saveDB(); renderSettingsAndPatch(); showToast("🗑️ அனைத்து Patch-களும் நீக்கப்பட்டன"); }
+
+function switchSetMode(mode) {
+  document.getElementById("set-general").style.display = mode === "general" ? "block" : "none";
+  document.getElementById("set-advanced").style.display = mode === "advanced" ? "block" : "none";
+  document.getElementById("btnSetGen").className = "set-tab-btn" + (mode === "general" ? " active" : "");
+  document.getElementById("btnSetAdv").className = "set-tab-btn" + (mode === "advanced" ? " active-gold" : "");
+}
+function toggleAppTheme() { DB.prefs.dark = !DB.prefs.dark; saveDB(); renderSettingsAndPatch(); }
+function toggleNotifPref() { DB.prefs.notif = !DB.prefs.notif; saveDB(); renderSettingsAndPatch(); showToast(DB.prefs.notif ? "🔔 F2 Bot அறிவிப்புகள் ON" : "🔕 அறிவிப்புகள் OFF"); }
+function toggleOfflineMode() { DB.prefs.offline = !DB.prefs.offline; saveDB(); renderSettingsAndPatch(); showToast(DB.prefs.offline ? "✈️ Offline Mode ON" : "☁️ Hybrid Cloud Mode ON"); }
+function changeLanguage() { DB.prefs.lang = document.getElementById("langSelect").value; saveDB(); applyLanguage(); }
+function applyLanguage() {
+  const en = DB.prefs.lang === "en";
+  const map = { nav_calc: en?"Calc":"கணக்கு", nav_result: en?"Records":"ரிசல்ட்", nav_audit: en?"Audit":"ஆடிட்", nav_research: en?"Research":"ஆராய்ச்சி", nav_settings: en?"Settings":"அமைப்பு" };
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (map[el.dataset.i18n]) el.textContent = map[el.dataset.i18n]; });
+}
+function saveCloudConfig() {
+  DB.cloudUrl = document.getElementById("fbUrl").value.trim().replace(/\/+$/, "");
+  if (DB.cloudUrl) DB.prefs.offline = false;
+  saveDB(); renderSettingsAndPatch(); showToast(DB.cloudUrl ? "☁️ Firebase URL சேமிக்கப்பட்டது!" : "🟢 Offline Mode");
+}
+async function autoPushCloudSilent() {
+  if (!DB.cloudUrl || !navigator.onLine) return;
+  try { await fetch(`${DB.cloudUrl}/formula_lab_v24.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(DB) }); } catch(e) {}
+}
+async function syncCloudNow() {
+  if (!DB.cloudUrl) { showToast("⚠️ முதலில் Firebase URL சேமிக்கவும்!"); return; }
+  if (!navigator.onLine) { showToast("⚠️ இணையம் இல்லை — Offline பாதுகாப்பாக உள்ளது"); return; }
+  try {
+    const r = await fetch(`${DB.cloudUrl}/formula_lab_v24.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(DB) });
+    if (!r.ok) throw new Error();
+    showToast("☁️ Cloud Sync முடிந்தது!");
+  } catch(e) { showToast("❌ Cloud Sync தோல்வி — URL/Rules சரிபார்க்கவும்"); }
+}
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `FormulaLab_V24_Backup_${currentDate}.json`; a.click();
+  showToast("⬇️ Backup பதிவிறக்கப்பட்டது!");
+}
+function restoreBackup(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result); if (!p.results) throw new Error();
+      DB = { ...defaultDB(), ...p }; saveDB(); manualOverride = false; 
+// ==================== PWA OFFLINE ENGINE & 1-TAP INSTALL ====================
+let deferredPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const btn = document.getElementById("btnPwaInstall");
+  if (btn) btn.style.display = "inline-flex";
+});
+window.addEventListener("appinstalled", () => {
+  deferredPwaPrompt = null;
+  const btn = document.getElementById("btnPwaInstall");
+  if (btn) btn.style.display = "none";
+  showToast("✅ Formula Lab ஆப் வெற்றிகரமாக இன்ஸ்டால் ஆனது!");
+});
+async function triggerPwaInstall() {
+  if (!deferredPwaPrompt) {
+    showToast("ℹ️ Chrome மெனுவில் (⋮) 'Add to Home screen / Install app' தட்டவும்");
+    return;
+  }
+  deferredPwaPrompt.prompt();
+  const res = await deferredPwaPrompt.userChoice;
+  if (res && res.outcome === "accepted") {
+    deferredPwaPrompt = null;
+    document.getElementById("btnPwaInstall").style.display = "none";
+  }
+}
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+initApp(); showToast("⬆️ Backup Restore ஆனது!");
+    } catch(e) { showToast("❌ தவறான Backup கோப்பு!"); }
+  };
+  rd.readAsText(f); ev.target.value = "";
+}
+function resetAllData() {
+  if (!confirm("ஆரம்ப நிலை (13–26 Dec) டேட்டாவிற்குத் திரும்பவா?")) return;
+  DB = defaultDB(); saveDB(); manualOverride = false; initApp(); showToast("🔄 ஆரம்ப நிலை டேட்டா மீட்டமைக்கப்பட்டது!");
+}
+
+// ==================== NAVIGATION & INIT ====================
+function switchTab(tab) {
+  document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add("active");
+  if (tab === "result") renderResultsList();
+  if (tab === "audit") renderAudit();
+  if (tab === "research") { renderResearch(); renderSettingsAndPatch(); }
+  if (tab === "settings") renderSettingsAndPatch();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function initApp() {
+  syncAutoTarget(false);
+  renderResultsList();
+  renderAudit();
+  renderResearch();
+  renderSettingsAndPatch();
+}
+initApp();
+</script>
+</body>
+</html>
