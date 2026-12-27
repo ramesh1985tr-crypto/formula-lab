@@ -321,7 +321,11 @@ body.light-theme .search-input-box { background: #ffffff; }
 .res-digits-wrap { display: flex; justify-content: center; gap: 10px; margin: 9px 0 11px; }
 .res-digit-inp { width: 58px; height: 60px; border-radius: 13px; background: #040b1c; border: 2px solid var(--cyan); color: #fff; font-size: 28px; font-weight: 900; text-align: center; outline: none; box-shadow: 0 0 12px rgba(0, 229, 255, 0.22); }
 .res-digit-inp:focus { border-color: var(--green); box-shadow: 0 0 18px rgba(0, 230, 118, 0.45); }
-.res-date-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 8px; }
+.res-date-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; margin-bottom: 8px; }
+.res-date-box { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 11px; background: #040b1c; border: 1.5px solid rgba(56, 189, 248, 0.4); }
+body.light-theme .res-date-box { background: #f8fafc; }
+.res-date-box .date-pill-txt { font-size: 13px; color: #86efac; }
+body.light-theme .res-date-box .date-pill-txt { color: #0f172a; }
 .dark-input, .dark-select { width: 100%; padding: 9px 10px; border-radius: 11px; background: #040b1c; border: 1.5px solid rgba(56, 189, 248, 0.35); color: #fff; font-size: 12.5px; font-weight: 800; outline: none; }
 body.light-theme .dark-input, body.light-theme .dark-select { background: #f8fafc; color: #0f172a; }
 
@@ -538,7 +542,7 @@ body.light-theme .bottom-nav { background: rgba(255,255,255,0.96); }
     <!-- Hero Neon Run Button + Save / Copy -->
     <button class="btn btn-hero-run" onclick="runFormula(true)">⚡ கணக்கீடு (Run V2.4 Analysis) »</button>
     <div class="btn-pair-row">
-      <button class="btn btn-gloss-blue" onclick="saveCurrentPrediction()">💾 பதிவில் சேமி</button>
+      <button class="btn btn-gloss-blue" id="btnSavePred" onclick="saveCurrentPrediction(false)">💾 பதிவில் சேமி (Auto)</button>
       <button class="btn btn-gloss-blue" onclick="copyCurrentReport()">📋 நகலெடு</button>
     </div>
 
@@ -618,7 +622,12 @@ body.light-theme .bottom-nav { background: rgba(255,255,255,0.96); }
         <span class="pill pill-cyan" id="resAutoBadge">1PM (AUTO)</span>
       </div>
       <div class="res-date-row">
-        <input id="resDate" type="date" class="dark-input">
+        <div class="res-date-box">
+          <button type="button" class="date-step-btn" onclick="shiftResDate(-1)">◀</button>
+          <span class="date-pill-txt" id="resDateLabel" onclick="promptResDateChange()">27-12-2026</span>
+          <button type="button" class="date-step-btn" onclick="shiftResDate(1)">▶</button>
+          <input id="resDate" type="hidden" value="2026-12-27">
+        </div>
         <select id="resSlot" class="dark-select">
           <option value="1PM">1PM</option><option value="3PM">3PM</option>
           <option value="6PM">6PM</option><option value="8PM">8PM</option>
@@ -948,14 +957,18 @@ body.light-theme .bottom-nav { background: rgba(255,255,255,0.96); }
 
 <!-- ==================== F2 BOT AUTO-FORENSIC POPUP ==================== -->
 <div class="bot-modal-backdrop" id="botModalBackdrop">
-  <div class="bot-modal">
+  <div class="bot-modal" onclick="pauseBotModalTimer()">
     <div class="sec-hdr" style="color:#fde047; margin-bottom:8px;">
-      <span>🤖 F2 BOT — உடனடி ஆடிட்</span>
-      <button class="mini-link-btn" style="padding:3px 9px;" onclick="closeBotModal()">✕ மூடு</button>
+      <span id="botModalTitle">🤖 F2 BOT — உடனடி ஆடிட்</span>
+      <button class="mini-link-btn" style="padding:3px 9px;" onclick="event.stopPropagation(); closeBotModal()">✕ மூடு</button>
     </div>
     <div id="botModalContent" style="font-size:12.5px; line-height:1.55;"></div>
+    <div class="btn-pair-row" style="margin-top:10px; margin-bottom:2px;">
+      <button class="btn btn-gloss-blue" style="padding:8px; font-size:11.5px;" onclick="event.stopPropagation(); closeBotModal(); switchTab('audit');">📊 ஆடிட் பார்</button>
+      <button class="btn btn-gloss-green" style="padding:8px; font-size:11.5px;" onclick="event.stopPropagation(); closeBotModal();">✓ சரி / மூடு</button>
+    </div>
     <div class="bot-timer-track"><div class="bot-timer-fill" id="botTimerFill"></div></div>
-    <div style="text-align:center; font-size:10px; color:var(--muted); margin-top:5px;">தானாக மறைந்து அடுத்த ஸ்லாட்டிற்குச் செல்லும்...</div>
+    <div id="botTimerNote" style="text-align:center; font-size:10px; color:var(--muted); margin-top:5px;">தானாக மறையும் (படிக்க உள்ளே தொட்டால் நிற்கும்)</div>
   </div>
 </div>
 
@@ -1161,10 +1174,20 @@ function shiftCalcDate(delta) {
   updatePendingAndWindowCards();
   updatePreRunBot();
 }
+function parseUserDateToISO(raw) {
+  if (!raw) return null;
+  const s = raw.trim().replace(/\//g, "-");
+  let m = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  return null;
+}
 function promptDateChange() {
-  const inp = prompt("தேதியை YYYY-MM-DD வடிவில் உள்ளிடவும்:", currentDate);
-  if (inp && /^\d{4}-\d{2}-\d{2}$/.test(inp.trim())) {
-    manualOverride = true; currentDate = inp.trim();
+  const inp = prompt("தேதியை DD-MM-YYYY வடிவில் உள்ளிடவும் (உதா: 27-12-2026):", fmtDisplayDate(currentDate));
+  const iso = parseUserDateToISO(inp);
+  if (iso) {
+    manualOverride = true; currentDate = iso;
     updateHeaderAndSlots(); updatePendingAndWindowCards(); updatePreRunBot();
   }
 }
@@ -1189,6 +1212,11 @@ function handleSlotTap(slot) {
 
 function updateHeaderAndSlots() {
   document.getElementById("headerDateLabel").textContent = fmtDisplayDate(currentDate);
+  const saveBtnEl = document.getElementById("btnSavePred");
+  if (saveBtnEl) {
+    const hasPred = DB.predictions.some(p => p.date === currentDate && p.slot === currentSlot);
+    saveBtnEl.textContent = hasPred ? "✅ பதிவில் உள்ளது (Auto)" : "💾 பதிவில் சேமி (Auto)";
+  }
   const dayObj = DB.results[currentDate] || {};
   document.querySelectorAll(".slot-btn").forEach(btn => {
     const sl = btn.dataset.slot;
@@ -1618,6 +1646,7 @@ function runFormula(showOverlay) {
   renderFinalPoster(out);
   renderAnalysisOverlay(out);
   updatePendingAndWindowCards();
+  saveCurrentPrediction(true); // F2 BOT Auto-Save immediately on calculation!
   if (showOverlay) openAnalysisOverlay();
   else document.getElementById("finalOutputSection").style.display = "block";
 }
@@ -1697,7 +1726,7 @@ function renderFinalPoster(o) {
   document.getElementById("pDirect20").innerHTML = o.direct20.map((p, i) => `<div class="poster-direct-cell ${i < o.top6Count ? 'top6' : ''}">${p}</div>`).join("");
 }
 
-function saveCurrentPrediction() {
+function saveCurrentPrediction(isAuto = false) {
   if (!lastOutput) { showToast("⚠️ முதலில் கணக்கீடு (Run) இயக்கவும்!"); return; }
   const idx = DB.predictions.findIndex(p => p.date === lastOutput.date && p.slot === lastOutput.slot);
   const rec = {
@@ -1709,7 +1738,16 @@ function saveCurrentPrediction() {
   };
   if (idx >= 0) DB.predictions[idx] = rec; else DB.predictions.unshift(rec);
   saveDB(); renderAudit(); renderResearch();
-  showToast(`💾 சேமிக்கப்பட்டது: ${fmtDisplayDate(rec.date)} • ${rec.slot}`);
+  const btn = document.getElementById("btnSavePred");
+  if (btn) btn.textContent = "✅ பதிவில் சேமிக்கப்பட்டது";
+  const existingRes = DB.results[rec.date] && DB.results[rec.date][rec.slot];
+  if (isAuto) {
+    showToast(`🤖 Auto-Save: ${fmtDisplayDate(rec.date)} • ${rec.slot} பதிவானது!`);
+  } else if (existingRes && existingRes.length === 3) {
+    showF2BotForensicPopup(rec, existingRes);
+  } else {
+    showToast(`💾 சேமிக்கப்பட்டது: ${fmtDisplayDate(rec.date)} • ${rec.slot}`);
+  }
 }
 
 function copyCurrentReport() {
@@ -1769,9 +1807,24 @@ function downloadPosterPNG() {
 }
 
 // ==================== TAB 2: RECORDS / RESULT ====================
+function setResDateISO(iso) {
+  document.getElementById("resDate").value = iso;
+  const lbl = document.getElementById("resDateLabel");
+  if (lbl) lbl.textContent = fmtDisplayDate(iso);
+}
+function shiftResDate(delta) {
+  const cur = document.getElementById("resDate").value || currentDate;
+  setResDateISO(addDaysISO(cur, delta));
+}
+function promptResDateChange() {
+  const cur = document.getElementById("resDate").value || currentDate;
+  const inp = prompt("ரிசல்ட் தேதியை DD-MM-YYYY வடிவில் உள்ளிடவும் (உதா: 27-12-2026):", fmtDisplayDate(cur));
+  const iso = parseUserDateToISO(inp);
+  if (iso) setResDateISO(iso);
+}
 function syncResultFormToAuto() {
   const nxt = computeNextAutoTarget();
-  document.getElementById("resDate").value = nxt.date;
+  setResDateISO(nxt.date);
   document.getElementById("resSlot").value = nxt.slot;
   document.getElementById("resAutoBadge").textContent = `${nxt.slot} (AUTO)`;
   const ni = SLOTS.indexOf(nxt.slot);
@@ -1794,8 +1847,11 @@ function saveResultAndRotate() {
   document.getElementById("finalOutputSection").style.display = "none";
   syncAutoTarget(true); // Clears old MC, updates 5/6 digit lock, rotates slot, updates Board Pending & 10-Day Data!
   renderResultsList(); renderAudit(); renderResearch();
-  if (pred && DB.prefs.notif) showF2BotForensicPopup(pred, val);
-  else showToast(`✅ ${fmtDisplayDate(dt)} ${sl}: ${val} → அடுத்து ${currentSlot} தயார்!`);
+  if (pred) {
+    showF2BotForensicPopup(pred, val);
+  } else {
+    showToast(`✅ ${fmtDisplayDate(dt)} ${sl}: ${val} சேமிக்கப்பட்டது (கணிப்பு இல்லை) → அடுத்து ${currentSlot} தயார்!`);
+  }
 }
 
 function toggleExpandAllDays() { expandAllDays = !expandAllDays; renderResultsList(); }
@@ -1878,12 +1934,15 @@ function openEditModal(dt, sl) {
 function closeEditModal() { document.getElementById("editModalBackdrop").classList.remove("show"); editTarget = null; }
 function confirmEditResult() {
   if (!editTarget) return;
+  const { dt, sl } = editTarget;
   const v = document.getElementById("editValInput").value.replace(/\D/g, "");
   if (v.length !== 3) { showToast("⚠️ 3 இலக்க எண் உள்ளிடவும்!"); return; }
-  if (!DB.results[editTarget.dt]) DB.results[editTarget.dt] = {};
-  DB.results[editTarget.dt][editTarget.sl] = v;
+  if (!DB.results[dt]) DB.results[dt] = {};
+  DB.results[dt][sl] = v;
   saveDB(); closeEditModal(); syncAutoTarget(false); renderResultsList(); renderAudit(); renderResearch();
-  showToast(`✏️ திருத்தப்பட்டது: ${editTarget.sl} → ${v}`);
+  const pred = DB.predictions.find(p => p.date === dt && p.slot === sl);
+  if (pred) showF2BotForensicPopup(pred, v);
+  else showToast(`✏️ திருத்தப்பட்டது: ${fmtDisplayDate(dt)} • ${sl} → ${v}`);
 }
 function deleteResult(dt, sl) {
   if (!confirm(`${fmtDisplayDate(dt)} • ${sl} ரிசல்ட்டை நீக்கவா?`)) return;
@@ -1893,7 +1952,7 @@ function deleteResult(dt, sl) {
 }
 function exportRecordsCSV() {
   const rows = ["Date,1PM,3PM,6PM,8PM"];
-  Object.keys(DB.results).sort().forEach(dt => { const o = DB.results[dt] || {}; rows.push(`${dt},${o["1PM"]||""},${o["3PM"]||""},${o["6PM"]||""},${o["8PM"]||""}`); });
+  Object.keys(DB.results).sort().forEach(dt => { const o = DB.results[dt] || {}; rows.push(`${fmtDisplayDate(dt)},${o["1PM"]||""},${o["3PM"]||""},${o["6PM"]||""},${o["8PM"]||""}`); });
   const blob = new Blob([rows.join("\n")], { type: "text/csv" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `FormulaLab_Records_${currentDate}.csv`; a.click();
   showToast("📥 CSV கோப்பு பதிவிறக்கப்பட்டது!");
@@ -1927,9 +1986,9 @@ function evaluatePrediction(pred, res) {
   const actP = { AB: res[0]+res[1], BC: res[1]+res[2], AC: res[0]+res[2] };
   const pairHits = ["AB","BC","AC"].filter(b => pred.pairs[b] === actP[b]).map(b => `${b}:${actP[b]}`);
   const d20Hits = ["AB","BC","AC"].filter(b => (pred.direct20 || []).includes(actP[b])).map(b => `${b}:${actP[b]}`);
-  const dblRoots = pred.doubles.slice(0, 3).filter(x => res.includes(x[0]));
+  const dblRoots = pred.doubles.filter(x => res.includes(x[0]));
   const exactDbl = pred.doubles.filter(x => res.split(x[0]).length - 1 >= 2);
-  const sglHits = pred.singles.slice(0, 2).filter(s => res.includes(String(s)));
+  const sglHits = pred.singles.filter(s => res.includes(String(s)));
   const st = getWindowStats(pred.slot, pred.date);
   const pendBoards = ["A","B","C"].filter((_, i) => st.posCounts[i][Number(res[i])] === 0);
   return { is3D, is23, justMisses, pairHits, d20Hits, dblRoots, exactDbl, sglHits, pendBoards };
@@ -1937,34 +1996,60 @@ function evaluatePrediction(pred, res) {
 
 function showF2BotForensicPopup(pred, res) {
   const ev = evaluatePrediction(pred, res);
+  if (!ev) return;
+  const anyWin = ev.is3D || ev.exactDbl.length || ev.dblRoots.length || ev.pairHits.length || ev.d20Hits.length || ev.sglHits.length;
   const badges = [];
   if (ev.is3D) badges.push(`<span class="pill pill-green">🏆 3D BOX HIT!</span>`);
   else if (ev.is23) badges.push(`<span class="pill pill-orange">🟠 2/3 Just-Miss</span>`);
   else badges.push(`<span class="pill pill-red">❌ 3D Miss</span>`);
   if (ev.exactDbl.length) badges.push(`<span class="pill pill-violet">🎯 EXACT DBL: ${ev.exactDbl.join(",")}</span>`);
-  else if (ev.dblRoots.length) badges.push(`<span class="pill pill-violet">🟣 Dbl Root: ${ev.dblRoots.join(",")}</span>`);
-  if (ev.pairHits.length) badges.push(`<span class="pill pill-cyan">🔵 ${ev.pairHits.join(",")}</span>`);
-  if (ev.d20Hits.length) badges.push(`<span class="pill pill-cyan">D20: ${ev.d20Hits.join(",")}</span>`);
-  if (ev.sglHits.length) badges.push(`<span class="pill pill-gold">⭐ Single: ${ev.sglHits.join(",")}</span>`);
+  else if (ev.dblRoots.length) badges.push(`<span class="pill pill-violet">🟣 Double HIT: ${ev.dblRoots.join(",")}</span>`);
+  if (ev.pairHits.length) badges.push(`<span class="pill pill-cyan">🔵 Strong: ${ev.pairHits.join(",")}</span>`);
+  if (ev.d20Hits.length) badges.push(`<span class="pill pill-cyan">📶 D20: ${ev.d20Hits.join(",")}</span>`);
+  if (ev.sglHits.length) badges.push(`<span class="pill pill-gold">⭐ Single HIT: ${ev.sglHits.join(",")}</span>`);
+  if (ev.pendBoards.length) badges.push(`<span class="pill pill-green">📌 Pending Break: ${ev.pendBoards.join(",")}</span>`);
+
+  const statusBanner = anyWin
+    ? `<div style="background:rgba(0,230,118,0.16);border:1.5px solid var(--green);border-radius:10px;padding:7px 10px;margin-bottom:8px;color:#69f0ae;font-weight:900;font-size:13px;">✅ வெற்றி (WIN) — ஆடிட்டில் உடனடியாகப் பதிவானது!</div>`
+    : `<div style="background:rgba(255,77,109,0.16);border:1.5px solid var(--red);border-radius:10px;padding:7px 10px;margin-bottom:8px;color:#fda4af;font-weight:900;font-size:13px;">❌ தோல்வி (MISS) — ஆடிட்டில் பதிவானது</div>`;
 
   const diag = ev.is3D ? `🎉 <b>சிறப்பு வெற்றி!</b> V2.4 PRO துல்லியமாக 3D Box-ஐப் பிடித்துள்ளது.`
-    : ev.justMisses.length ? `🔍 <b>ஜஸ்ட்-மிஸ்:</b> <b>${ev.justMisses[0].combo}</b> செட்டில் Spoiler <b>${ev.justMisses[0].spoiler}</b> புகுந்து <b>${ev.justMisses[0].missing}</b> நழுவியது.`
-    : hasDouble(res) ? `🔍 <b>Double ரிசல்ட் (${res}):</b> ${ev.exactDbl.length ? "DOUBLE பிரிவு Exact Hit!" : "Repeat Double கண்காணிப்பில் பதிவு செய்யப்பட்டது."}`
+    : ev.justMisses.length ? `🔍 <b>2/3 ஜஸ்ட்-மிஸ்:</b> <b>${ev.justMisses[0].combo}</b> செட்டில் <b>${ev.justMisses[0].spoiler}</b> புகுந்து <b>${ev.justMisses[0].missing}</b> நழுவியது.`
+    : hasDouble(res) ? `🔍 <b>Double ரிசல்ட் (${res}):</b> ${ev.exactDbl.length ? "DOUBLE பிரிவு Exact Hit!" : (ev.dblRoots.length ? "Double Root (" + ev.dblRoots.join(",") + ") வெற்றி!" : "Repeat Double கண்காணிப்பில் பதிவு செய்யப்பட்டது.")}`
     : `⚠️ இந்த ஸ்லாட்டில் 3D எண்கள் பிரிந்துவிட்டன — ஆடிட்டில் பதிவு செய்யப்பட்டுள்ளது.`;
 
+  document.getElementById("botModalTitle").textContent = anyWin ? "🤖 F2 BOT — வெற்றி ஆடிட் (WIN)" : "🤖 F2 BOT — தோல்வி ஆடிட் (MISS)";
   document.getElementById("botModalContent").innerHTML = `
-    <div style="font-size:13px;font-weight:900;color:var(--cyan);margin-bottom:6px;">${fmtDisplayDate(pred.date)} • ${pred.slot} → <span style="font-size:18px;color:#fff;">${res}</span></div>
+    ${statusBanner}
+    <div style="font-size:13px;font-weight:900;color:var(--cyan);margin-bottom:6px;">${fmtDisplayDate(pred.date)} • ${pred.slot} → <span style="font-size:19px;color:#fff;letter-spacing:2px;">${res}</span></div>
     <div class="an-pills" style="margin-bottom:10px;">${badges.join("")}</div>
     <div style="background:#040a1a;border:1px solid rgba(255,159,28,0.35);border-radius:11px;padding:9px;">${diag}</div>
     <div style="margin-top:8px;font-size:11.5px;color:#69f0ae;font-weight:800;">⚡ அடுத்த ஸ்லாட் தயார்: ${fmtDisplayDate(currentDate)} • ${currentSlot} (${requiredMcLen(currentSlot)} எண் MC)</div>
   `;
   const modal = document.getElementById("botModalBackdrop"), fill = document.getElementById("botTimerFill");
+  const note = document.getElementById("botTimerNote");
+  if (note) note.textContent = "தானாக மறையும் (படிக்க உள்ளே தொட்டால் நிற்கும்)";
   modal.classList.add("show");
   let left = 100; fill.style.width = "100%";
   clearInterval(botTimerInterval);
-  botTimerInterval = setInterval(() => { left -= 1.4; fill.style.width = Math.max(0, left) + "%"; if (left <= 0) closeBotModal(); }, 100);
+  botTimerInterval = setInterval(() => { left -= 0.85; fill.style.width = Math.max(0, left) + "%"; if (left <= 0) closeBotModal(); }, 100);
 }
-function closeBotModal() { clearInterval(botTimerInterval); document.getElementById("botModalBackdrop").classList.remove("show"); }
+function pauseBotModalTimer() {
+  if (botTimerInterval) {
+    clearInterval(botTimerInterval);
+    botTimerInterval = null;
+    const note = document.getElementById("botTimerNote");
+    if (note) note.textContent = "⏸️ நிறுத்தப்பட்டுள்ளது — படித்துவிட்டு மூடு தட்டவும்";
+  }
+}
+function openSavedAuditPopup(id) {
+  const pred = DB.predictions.find(p => p.id === id);
+  if (!pred) return;
+  const res = DB.results[pred.date] && DB.results[pred.date][pred.slot];
+  if (res && res.length === 3) showF2BotForensicPopup(pred, res);
+  else showToast("⏳ இந்த ஸ்லாட்டுக்கு இன்னும் ரிசல்ட் உள்ளிடப்படவில்லை");
+}
+function closeBotModal() { clearInterval(botTimerInterval); botTimerInterval = null; document.getElementById("botModalBackdrop").classList.remove("show"); }
 
 // ==================== TAB 3: AUDIT ====================
 function setAuditFilter(f, btn) {
@@ -1989,7 +2074,7 @@ function renderAudit() {
     if (ev.dblRoots.length || ev.exactDbl.length) { cDbl++; dblStreak++; } else dblStreak = 0;
     if (ev.pairHits.length || ev.d20Hits.length) cPair++;
     if (ev.sglHits.length) cSgl++;
-    const anyHit = ev.is3D || ev.is23 || ev.pairHits.length || ev.d20Hits.length || ev.dblRoots.length || ev.sglHits.length;
+    const anyHit = ev.is3D || ev.is23 || ev.pairHits.length || ev.d20Hits.length || ev.dblRoots.length || ev.exactDbl.length || ev.sglHits.length;
     if (anyHit) { slotStats[p.slot][0]++; consecMiss = 0; } else consecMiss++;
     if (ev.justMisses.length) recentSpoilers.push(`${fmtDisplayDate(p.date).slice(0,5)} ${p.slot}(${res}): Sp ${ev.justMisses[0].spoiler}`);
   });
@@ -2052,11 +2137,12 @@ function renderAudit() {
           else if (ev.is23) tags.push(`<span class="pill pill-orange">2/3</span>`);
           if (ev.exactDbl.length) tags.push(`<span class="pill pill-violet">🎯${ev.exactDbl.join(",")}</span>`);
           else if (ev.dblRoots.length) tags.push(`<span class="pill pill-violet">D:${ev.dblRoots.map(x=>x[0]).join(",")}</span>`);
-          if (ev.pairHits.length) tags.push(`<span class="pill pill-cyan">${ev.pairHits.join(",")}</span>`);
+          if (ev.pairHits.length) tags.push(`<span class="pill pill-cyan">Strong:${ev.pairHits.join(",")}</span>`);
+          if (ev.d20Hits.length) tags.push(`<span class="pill pill-cyan">D20:${ev.d20Hits.join(",")}</span>`);
           if (ev.sglHits.length) tags.push(`<span class="pill pill-gold">S:${ev.sglHits.join(",")}</span>`);
           if (!tags.length) tags.push(`<span class="pill pill-red">Miss</span>`);
         }
-        return `<div class="log-item"><div><div style="font-weight:900;">${fmtDisplayDate(p.date)} • ${p.slot} ${res?`<span style="color:var(--green);">→ ${res}</span>`:""}</div><div style="font-size:10.5px;color:var(--muted);">${p.main6.join(" ")}</div><div class="log-badges">${tags.join("")}</div></div><button class="icon-act" onclick="deletePrediction('${p.id}')">🗑️</button></div>`;
+        return `<div class="log-item"><div style="flex:1;cursor:pointer;" onclick="openSavedAuditPopup('${p.id}')"><div style="font-weight:900;">${fmtDisplayDate(p.date)} • ${p.slot} ${res?`<span style="color:var(--green);">→ ${res}</span>`:""}</div><div style="font-size:10.5px;color:var(--muted);">${p.main6.join(" ")}</div><div class="log-badges">${tags.join("")}</div></div><div style="display:flex;gap:6px;align-items:center;">${ev?`<button class="icon-act" title="ஆடிட் விவரம்" onclick="openSavedAuditPopup('${p.id}')">🔍</button>`:""}<button class="icon-act" onclick="deletePrediction('${p.id}')">🗑️</button></div></div>`;
       }).join("");
 }
 
@@ -2098,6 +2184,7 @@ function renderResearch() {
     if (ev.exactDbl.length) b.push(`<span class="pill pill-violet">🎯${ev.exactDbl.join(",")}</span>`);
     else if (ev.dblRoots.length) b.push(`<span class="pill pill-violet">D:${ev.dblRoots.map(x=>x[0]).join(",")}</span>`);
     if (ev.pairHits.length) b.push(`<span class="pill pill-cyan">${ev.pairHits.join(",")}</span>`);
+    if (ev.d20Hits.length) b.push(`<span class="pill pill-cyan">D20:${ev.d20Hits.join(",")}</span>`);
     if (ev.sglHits.length) b.push(`<span class="pill pill-gold">S:${ev.sglHits.join(",")}</span>`);
     if (b.length) rows.push(`<div class="log-item"><b>${fmtDisplayDate(p.date).slice(0,5)} • ${p.slot} • ${res}</b><div class="log-badges" style="margin:0;">${b.join("")}</div></div>`);
   });
@@ -2239,7 +2326,13 @@ function restoreBackup(ev) {
   rd.onload = () => {
     try {
       const p = JSON.parse(rd.result); if (!p.results) throw new Error();
-      DB = { ...defaultDB(), ...p }; saveDB(); manualOverride = false; 
+      DB = { ...defaultDB(), ...p }; saveDB(); manualOverride = false;
+      initApp(); showToast("⬆️ Backup Restore ஆனது!");
+    } catch(e) { showToast("❌ தவறான Backup கோப்பு!"); }
+  };
+  rd.readAsText(f); ev.target.value = "";
+}
+
 // ==================== PWA OFFLINE ENGINE & 1-TAP INSTALL ====================
 let deferredPwaPrompt = null;
 window.addEventListener("beforeinstallprompt", e => {
@@ -2271,12 +2364,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
-
-initApp(); showToast("⬆️ Backup Restore ஆனது!");
-    } catch(e) { showToast("❌ தவறான Backup கோப்பு!"); }
-  };
-  rd.readAsText(f); ev.target.value = "";
-}
 function resetAllData() {
   if (!confirm("ஆரம்ப நிலை (13–26 Dec) டேட்டாவிற்குத் திரும்பவா?")) return;
   DB = defaultDB(); saveDB(); manualOverride = false; initApp(); showToast("🔄 ஆரம்ப நிலை டேட்டா மீட்டமைக்கப்பட்டது!");
@@ -2304,6 +2391,5 @@ function initApp() {
 }
 initApp();
 </script>
-<script src="./audit-patch.js?v=1"></script>
 </body>
 </html>
